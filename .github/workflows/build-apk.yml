@@ -126,7 +126,6 @@ jobs:
           </head>
           <body class="h-screen w-screen overflow-hidden flex">
 
-              <!-- Bildirim Çubuğu -->
               <div id="toast-container" class="fixed top-4 right-4 z-[120] flex flex-col gap-2 pointer-events-none"></div>
 
               <!-- 1. TEK SAYFA KOMPAKT ÜYE GİRİŞİ & ÇOKLU HESAP PENCERESİ -->
@@ -163,7 +162,6 @@ jobs:
                           </div>
                       </div>
 
-                      <!-- Bayraklı Dil Seçimi -->
                       <div class="grid grid-cols-3 gap-1.5">
                           <button type="button" onclick="setAppLanguage('tr')" id="lang-opt-tr" class="tv-focusable py-1.5 px-2 rounded-xl bg-electric-cyan/25 border border-electric-cyan/60 text-[11px] font-bold text-white flex items-center justify-center gap-1">
                               <span>🇹🇷</span><span>TR</span>
@@ -176,7 +174,6 @@ jobs:
                           </button>
                       </div>
 
-                      <!-- Kayıtlı Hesaplar -->
                       <div id="saved-accounts-box" class="hidden space-y-1.5 p-2 rounded-xl bg-oled-black/75 border border-white/10">
                           <div class="flex items-center justify-between text-[10px] font-bold text-vip-gold px-1">
                               <span>Kayıtlı Hesaplar</span>
@@ -185,7 +182,6 @@ jobs:
                           <div id="saved-accounts-list" class="space-y-1 max-h-20 overflow-y-auto thin-scrollbar"></div>
                       </div>
 
-                      <!-- Kullanıcı Adı & Şifre Formu -->
                       <form id="member-login-form" onsubmit="handleMemberLogin(event)" class="space-y-2.5">
                           <div class="flex items-center gap-2.5 bg-oled-black/95 border border-electric-cyan/35 rounded-xl px-3 py-2">
                               <i data-lucide="user" class="w-4 h-4 text-electric-cyan shrink-0"></i>
@@ -313,7 +309,7 @@ jobs:
                       </div>
                   </header>
 
-                  <!-- 3A. ANA SAYFA: TAM EKRAN AFİŞ & ALTTA AÇIKLAMA -->
+                  <!-- 3A. ANA SAYFA -->
                   <main id="view-home" class="relative w-full h-full overflow-hidden bg-oled-black">
                       <div id="hero-slider-track" class="relative w-full h-full">
                           <div class="h-full flex flex-col items-center justify-center text-center p-6 space-y-3">
@@ -411,10 +407,10 @@ jobs:
                                       <p id="osd-epg-next" class="text-[11px] text-slate-400 truncate">Sonraki program: —</p>
                                   </div>
                                   <div class="flex items-center gap-2 shrink-0">
-                                      <button onclick="stepLiveChannel(-1, false)" class="tv-focusable px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white flex items-center gap-1">
+                                      <button onclick="stepLiveChannel(-1, true)" class="tv-focusable px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white flex items-center gap-1">
                                           <i data-lucide="chevron-up" class="w-4 h-4"></i> Önceki
                                       </button>
-                                      <button onclick="stepLiveChannel(1, false)" class="tv-focusable px-3 py-1.5 rounded-xl bg-electric-cyan text-oled-black text-xs font-extrabold flex items-center gap-1">
+                                      <button onclick="stepLiveChannel(1, true)" class="tv-focusable px-3 py-1.5 rounded-xl bg-electric-cyan text-oled-black text-xs font-extrabold flex items-center gap-1">
                                           Sonraki <i data-lucide="chevron-down" class="w-4 h-4"></i>
                                       </button>
                                   </div>
@@ -1038,9 +1034,6 @@ jobs:
                       }));
                   }
 
-                  /* =========================================================================
-                     ANA SAYFA: AFİŞ TAM EKRAN & AÇIKLAMA EN ALTTA
-                  ========================================================================= */
                   function renderHeroSlider() {
                       const track = document.getElementById('hero-slider-track');
                       const dots = document.getElementById('hero-slider-dots');
@@ -1056,7 +1049,6 @@ jobs:
                               : `${item.categoryName} kategorisine sunucuya yeni eklenen ${item.kindLabel.toLowerCase()} içeriği.`;
                           return `
                               <div class="hero-slide ${idx === currentSlideIdx ? 'active' : ''} w-full h-full bg-oled-black overflow-hidden">
-                                  <!-- Tam Ekran Afiş -->
                                   ${item.poster ? `
                                       <img src="${item.poster}" onerror="this.style.display='none'" alt=""
                                            class="w-full h-full object-cover object-center">
@@ -1064,7 +1056,6 @@ jobs:
                                       <div class="w-full h-full bg-gradient-to-br from-[#0F1738] via-[#090D22] to-oled-black"></div>
                                   `}
 
-                                  <!-- En Altta Okunaklı Açıklama & Oynat Katmanı -->
                                   <div class="absolute inset-x-0 bottom-0 pt-16 pb-11 px-4 sm:px-8 bg-gradient-to-t from-black via-black/85 to-transparent flex flex-col justify-end space-y-2 z-10">
                                       <div class="flex items-center gap-1.5 flex-wrap">
                                           <span class="px-2 py-0.5 rounded-md bg-emerald-500 text-oled-black font-extrabold text-[9px] uppercase">YENİ EKLENDİ</span>
@@ -1112,9 +1103,6 @@ jobs:
                       }
                   }
 
-                  /* =========================================================================
-                     CANLI TV: KANAL SEÇİMİNDE TAM EKRAN + HLS/TS/NATIVE OYNATICI
-                  ========================================================================= */
                   function renderLiveBouquets() {
                       const box = document.getElementById('live-bouquet-list');
                       if (!box) return;
@@ -1400,9 +1388,6 @@ jobs:
                       else document.exitFullscreen().catch(() => {});
                   }
 
-                  /* =========================================================================
-                     FİLMLER & DİZİLER
-                  ========================================================================= */
                   function resetMoviePageAndRender() {
                       moviesVisibleLimit = 60;
                       renderMoviesView();
