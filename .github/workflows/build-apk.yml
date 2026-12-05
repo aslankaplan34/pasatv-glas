@@ -34,10 +34,13 @@ jobs:
               <meta charset="UTF-8">
               <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
               <title>PASATV GLAS — VIP IPTV Player</title>
+              <!-- Tailwind CSS -->
               <script src="https://cdn.tailwindcss.com"></script>
+              <!-- Google Fonts: #8 Montserrat -->
               <link rel="preconnect" href="https://fonts.googleapis.com">
               <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-              <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+              <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+              <!-- Lucide Icons & HLS.js -->
               <script src="https://unpkg.com/lucide@latest"></script>
               <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
               <script>
@@ -67,32 +70,20 @@ jobs:
                       overflow: hidden;
                       user-select: none;
                   }
-                  [data-tv-focusable]:focus,
-                  [data-tv-focusable].tv-focused {
-                      outline: none !important;
-                      border-color: #00E5FF !important;
-                      box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.55), 0 0 22px rgba(0, 229, 255, 0.35) !important;
-                      transform: scale(1.03);
-                      z-index: 25;
-                  }
                   .glass-rail {
-                      background: linear-gradient(180deg, rgba(16, 24, 58, 0.96) 0%, rgba(10, 15, 38, 0.94) 50%, rgba(7, 10, 24, 0.98) 100%);
-                      backdrop-filter: blur(20px);
-                      -webkit-backdrop-filter: blur(20px);
+                      background: linear-gradient(180deg, rgba(16, 24, 58, 0.96) 0%, rgba(10, 15, 38, 0.95) 50%, rgba(7, 10, 24, 0.98) 100%);
                       border-right: 1px solid rgba(0, 229, 255, 0.22);
-                      box-shadow: 6px 0 32px rgba(4, 8, 24, 0.85);
                   }
                   .rail-btn {
                       position: relative;
-                      background: linear-gradient(145deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+                      background: rgba(255, 255, 255, 0.035);
                       border: 1px solid rgba(255, 255, 255, 0.07);
-                      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+                      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
                   }
                   .rail-btn:hover, .rail-btn.active {
-                      background: linear-gradient(135deg, rgba(79, 124, 255, 0.34), rgba(0, 229, 255, 0.22));
-                      border-color: rgba(0, 229, 255, 0.8);
+                      background: linear-gradient(135deg, rgba(79, 124, 255, 0.36), rgba(0, 229, 255, 0.24));
+                      border-color: rgba(0, 229, 255, 0.85);
                       color: #FFFFFF;
-                      box-shadow: 0 0 18px rgba(0, 229, 255, 0.22);
                   }
                   .rail-btn.active::before {
                       content: '';
@@ -104,13 +95,25 @@ jobs:
                       border-radius: 999px;
                       background: linear-gradient(180deg, #00E5FF, #FFB800);
                   }
+                  /* Android TV Kumanda Odak Halkası */
+                  .tv-focusable {
+                      outline: none;
+                      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+                  }
+                  .tv-focusable:focus,
+                  .tv-focusable.tv-focused {
+                      transform: scale(1.03);
+                      border-color: #00E5FF !important;
+                      box-shadow: 0 0 0 2.5px #00E5FF, 0 8px 24px rgba(0, 229, 255, 0.35);
+                      z-index: 25;
+                  }
+                  /* Tam Parlak Ana Sayfa Slayt Geçişi */
                   .hero-slide {
                       position: absolute;
                       inset: 0;
                       opacity: 0;
-                      transition: opacity 0.45s ease;
+                      transition: opacity 0.65s ease;
                       pointer-events: none;
-                      will-change: opacity;
                   }
                   .hero-slide.active {
                       opacity: 1;
@@ -121,7 +124,7 @@ jobs:
                   .thin-scrollbar::-webkit-scrollbar-thumb { background: rgba(0, 229, 255, 0.35); border-radius: 9999px; }
                   @keyframes pulse-live {
                       0%, 100% { opacity: 1; transform: scale(1); }
-                      50% { opacity: 0.4; transform: scale(1.25); }
+                      50% { opacity: 0.4; transform: scale(1.3); }
                   }
                   .live-dot { animation: pulse-live 1.8s infinite ease-in-out; }
               </style>
@@ -131,42 +134,49 @@ jobs:
               <!-- Bildirim Çubuğu -->
               <div id="toast-container" class="fixed top-4 right-4 z-[120] flex flex-col gap-2 pointer-events-none"></div>
 
-              <!-- Üye Girişi & Otomatik DNS / Çoklu Hesap Ekranı -->
-              <div id="login-screen" class="fixed inset-0 z-[100] bg-oled-black/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+              <!-- =========================================================================
+                   1. ÜYE GİRİŞİ, BAYRAKLI DİL SEÇİMİ & ÇOKLU HESAP EKRANI
+              ========================================================================== -->
+              <div id="login-screen" class="fixed inset-0 z-[100] bg-oled-black/95 flex items-center justify-center p-4 overflow-y-auto">
                   <div class="relative max-w-md w-full rounded-3xl p-6 sm:p-7 bg-gradient-to-br from-[#12193E] via-[#0B0F26] to-[#07080D] border border-electric-cyan/40 shadow-[0_0_50px_rgba(0,229,255,0.2)] space-y-5">
-                      <button id="login-close-btn" onclick="closeLoginOverlay()" class="hidden absolute top-4 right-4 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300">
+                      <button id="login-close-btn" onclick="closeLoginOverlay()" class="tv-focusable hidden absolute top-4 right-4 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300">
                           <i data-lucide="x" class="w-4 h-4"></i>
                       </button>
 
+                      <!-- Marka Logosu (#1 Kristal Prizma & Altın Play) -->
                       <div class="text-center space-y-1.5">
-                          <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-electric-blue via-electric-cyan to-vip-gold p-[2px] shadow-[0_0_25px_rgba(0,229,255,0.4)]">
-                              <div class="w-full h-full rounded-[14px] bg-oled-black flex items-center justify-center">
-                                  <svg viewBox="0 0 28 28" class="w-8 h-8" fill="none">
-                                      <rect x="3" y="6" width="22" height="14" rx="4" stroke="#00E5FF" stroke-width="2" fill="rgba(79,124,255,0.18)"/>
-                                      <path d="M11.5 10.5L17.5 13L11.5 15.5V10.5Z" fill="#FFB800"/>
-                                      <path d="M9 23H19" stroke="#4F7CFF" stroke-width="2" stroke-linecap="round"/>
-                                      <circle cx="21" cy="9.5" r="1.2" fill="#00E5FF"/>
-                                  </svg>
-                              </div>
+                          <div class="w-20 h-20 mx-auto rounded-3xl bg-oled-black shadow-[0_0_30px_rgba(0,229,255,0.4)] flex items-center justify-center">
+                              <svg viewBox="0 0 120 120" class="w-full h-full" fill="none">
+                                  <defs>
+                                      <linearGradient id="pasatvMainLogoGrad" x1="16" y1="16" x2="104" y2="104" gradientUnits="userSpaceOnUse">
+                                          <stop offset="0%" stop-color="#4F7CFF"/>
+                                          <stop offset="50%" stop-color="#00E5FF"/>
+                                          <stop offset="100%" stop-color="#FFB800"/>
+                                      </linearGradient>
+                                  </defs>
+                                  <rect x="10" y="10" width="100" height="100" rx="28" fill="#07080D" stroke="url(#pasatvMainLogoGrad)" stroke-width="3.5"/>
+                                  <polygon points="60,22 94,60 60,98 26,60" fill="rgba(0,229,255,0.14)" stroke="#00E5FF" stroke-width="2.5" stroke-linejoin="round"/>
+                                  <path d="M53 46L74 60L53 74V46Z" fill="#FFB800"/>
+                              </svg>
                           </div>
-                          <h1 class="text-2xl font-extrabold tracking-wide bg-gradient-to-r from-white via-electric-cyan to-vip-gold bg-clip-text text-transparent">PASATV GLAS</h1>
+                          <h1 class="text-2xl font-black tracking-wider bg-gradient-to-r from-white via-electric-cyan to-vip-gold bg-clip-text text-transparent">PASATV GLAS</h1>
                           <p id="login-subtitle" class="text-xs text-slate-400">VIP Sunucu Üye Girişi • Gerçek Yayın Bağlantısı</p>
                       </div>
 
-                      <!-- Bayraklı Dil Seçimi -->
+                      <!-- Bayraklı Dil Seçimi (Türkçe / English / Deutsch) -->
                       <div class="grid grid-cols-3 gap-2">
-                          <button type="button" onclick="setAppLanguage('tr')" id="lang-opt-tr" class="py-2 px-2 rounded-xl bg-electric-cyan/25 border border-electric-cyan/60 text-xs font-bold text-white flex items-center justify-center gap-1.5">
+                          <button type="button" onclick="setAppLanguage('tr')" id="lang-opt-tr" class="tv-focusable py-2 px-2 rounded-xl bg-electric-cyan/25 border border-electric-cyan/60 text-xs font-bold text-white flex items-center justify-center gap-1.5">
                               <span class="text-base">🇹🇷</span><span>Türkçe</span>
                           </button>
-                          <button type="button" onclick="setAppLanguage('en')" id="lang-opt-en" class="py-2 px-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-slate-300 flex items-center justify-center gap-1.5">
+                          <button type="button" onclick="setAppLanguage('en')" id="lang-opt-en" class="tv-focusable py-2 px-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-slate-300 flex items-center justify-center gap-1.5">
                               <span class="text-base">🇬🇧</span><span>English</span>
                           </button>
-                          <button type="button" onclick="setAppLanguage('de')" id="lang-opt-de" class="py-2 px-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-slate-300 flex items-center justify-center gap-1.5">
+                          <button type="button" onclick="setAppLanguage('de')" id="lang-opt-de" class="tv-focusable py-2 px-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-slate-300 flex items-center justify-center gap-1.5">
                               <span class="text-base">🇩🇪</span><span>Deutsch</span>
                           </button>
                       </div>
 
-                      <!-- Kayıtlı Hesaplar -->
+                      <!-- Kayıtlı Hesaplar (Sadece Kullanıcı Adları Gösterilir) -->
                       <div id="saved-accounts-box" class="hidden space-y-2 p-3 rounded-2xl bg-oled-black/70 border border-white/10">
                           <div class="flex items-center justify-between text-[11px] font-bold text-vip-gold">
                               <span>Kayıtlı Hesaplar (Hızlı Geçiş)</span>
@@ -182,7 +192,7 @@ jobs:
                                   <span class="w-8 h-8 rounded-xl bg-electric-cyan/20 text-electric-cyan flex items-center justify-center shrink-0">
                                       <i data-lucide="user" class="w-4 h-4"></i>
                                   </span>
-                                  <input id="input-username" type="text" autocomplete="username" placeholder="Kullanıcı Adınız" required class="w-full bg-transparent text-sm font-bold text-white placeholder-slate-500 outline-none">
+                                  <input id="input-username" type="text" autocomplete="username" placeholder="Kullanıcı Adınız" required class="tv-focusable w-full bg-transparent text-sm font-bold text-white placeholder-slate-500 outline-none">
                               </div>
                           </div>
 
@@ -191,8 +201,8 @@ jobs:
                                   <span class="w-8 h-8 rounded-xl bg-vip-gold/20 text-vip-gold flex items-center justify-center shrink-0">
                                       <i data-lucide="key-round" class="w-4 h-4"></i>
                                   </span>
-                                  <input id="input-password" type="password" autocomplete="current-password" placeholder="Şifreniz" required class="w-full bg-transparent text-sm font-bold text-white placeholder-slate-500 outline-none">
-                                  <button type="button" onclick="togglePasswordVisibility()" class="text-slate-400 hover:text-white p-1">
+                                  <input id="input-password" type="password" autocomplete="current-password" placeholder="Şifreniz" required class="tv-focusable w-full bg-transparent text-sm font-bold text-white placeholder-slate-500 outline-none">
+                                  <button type="button" onclick="togglePasswordVisibility()" class="tv-focusable text-slate-400 hover:text-white p-1">
                                       <i id="pass-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
                                   </button>
                               </div>
@@ -200,7 +210,7 @@ jobs:
 
                           <div id="login-status-box" class="hidden p-3 rounded-xl bg-electric-blue/15 border border-electric-cyan/40 text-xs font-semibold text-electric-cyan text-center"></div>
 
-                          <button id="login-submit-btn" type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-electric-blue via-electric-cyan to-vip-gold text-oled-black font-extrabold text-sm shadow-[0_0_25px_rgba(0,229,255,0.3)] hover:brightness-110 transition-all flex items-center justify-center gap-2">
+                          <button id="login-submit-btn" type="submit" class="tv-focusable w-full py-3.5 rounded-2xl bg-gradient-to-r from-electric-blue via-electric-cyan to-vip-gold text-oled-black font-extrabold text-sm shadow-[0_0_25px_rgba(0,229,255,0.3)] hover:brightness-110 transition-all flex items-center justify-center gap-2">
                               <i data-lucide="log-in" class="w-4 h-4"></i>
                               <span id="login-btn-text">Giriş Yap ve Yayınlara Bağlan</span>
                           </button>
@@ -208,71 +218,77 @@ jobs:
 
                       <div class="flex items-center justify-between pt-2 border-t border-white/10 text-[11px] text-slate-400">
                           <span>Cihaz MAC: <strong id="login-mac-label" class="text-electric-cyan">...</strong></span>
-                          <button type="button" onclick="copyAssignedMac()" class="text-vip-gold font-bold hover:underline">MAC Kopyala</button>
+                          <button type="button" onclick="copyAssignedMac()" class="tv-focusable text-vip-gold font-bold hover:underline">MAC Kopyala</button>
                       </div>
                   </div>
               </div>
 
-              <!-- Sol İnce Dikey Menü Şeridi -->
-              <aside class="glass-rail w-20 sm:w-24 h-full flex flex-col items-center justify-between py-3 px-2 shrink-0 z-30 relative">
+              <!-- =========================================================================
+                   2. SOL İNCE DİKEY MENÜ ŞERİDİ (#1 LOGO + MONTSERRAT)
+              ========================================================================== -->
+              <aside id="left-nav-rail" class="glass-rail w-20 sm:w-24 h-full flex flex-col items-center justify-between py-3 px-2 shrink-0 z-30 relative">
                   <div class="flex flex-col items-center">
-                      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-electric-blue via-electric-cyan to-vip-gold p-[1.5px] shadow-[0_0_20px_rgba(0,229,255,0.4)]">
-                          <div class="w-full h-full rounded-[14px] bg-oled-black flex items-center justify-center">
-                              <svg viewBox="0 0 28 28" class="w-6 h-6" fill="none">
-                                  <rect x="3" y="6" width="22" height="14" rx="4" stroke="#00E5FF" stroke-width="2" fill="rgba(79,124,255,0.18)"/>
-                                  <path d="M11.5 10.5L17.5 13L11.5 15.5V10.5Z" fill="#FFB800"/>
-                                  <path d="M9 23H19" stroke="#4F7CFF" stroke-width="2" stroke-linecap="round"/>
-                                  <circle cx="21" cy="9.5" r="1.2" fill="#00E5FF"/>
-                              </svg>
-                          </div>
+                      <div class="w-12 h-12 rounded-2xl bg-oled-black shadow-[0_0_20px_rgba(0,229,255,0.4)] flex items-center justify-center">
+                          <svg viewBox="0 0 120 120" class="w-full h-full" fill="none">
+                              <defs>
+                                  <linearGradient id="pasatvSidebarLogoGrad" x1="16" y1="16" x2="104" y2="104" gradientUnits="userSpaceOnUse">
+                                      <stop offset="0%" stop-color="#4F7CFF"/>
+                                      <stop offset="50%" stop-color="#00E5FF"/>
+                                      <stop offset="100%" stop-color="#FFB800"/>
+                                  </linearGradient>
+                              </defs>
+                              <rect x="10" y="10" width="100" height="100" rx="28" fill="#07080D" stroke="url(#pasatvSidebarLogoGrad)" stroke-width="4"/>
+                              <polygon points="60,22 94,60 60,98 26,60" fill="rgba(0,229,255,0.16)" stroke="#00E5FF" stroke-width="3" stroke-linejoin="round"/>
+                              <path d="M53 46L74 60L53 74V46Z" fill="#FFB800"/>
+                          </svg>
                       </div>
-                      <span class="text-[9px] font-extrabold tracking-widest bg-gradient-to-r from-white via-electric-cyan to-vip-gold bg-clip-text text-transparent mt-1">PASATV</span>
+                      <span class="text-[9px] font-black tracking-widest bg-gradient-to-r from-white via-electric-cyan to-vip-gold bg-clip-text text-transparent mt-1">PASATV</span>
                   </div>
 
                   <nav class="flex flex-col items-center gap-1.5 w-full my-auto">
-                      <button onclick="selectRail(this, 'home', 'ANA SAYFA')" class="rail-btn active w-full py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-white">
+                      <button data-rail="home" onclick="selectRail(this, 'home', 'ANA SAYFA')" class="rail-btn tv-focusable active w-full py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-white">
                           <div class="w-7 h-7 rounded-lg bg-electric-cyan/20 border border-electric-cyan/40 flex items-center justify-center text-electric-cyan">
                               <i data-lucide="home" class="w-4 h-4"></i>
                           </div>
                           <span class="text-[9px] font-extrabold uppercase">ANA SAYFA</span>
                       </button>
 
-                      <button onclick="selectRail(this, 'live', 'CANLI TV')" class="rail-btn w-full py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-200">
+                      <button data-rail="live" onclick="selectRail(this, 'live', 'CANLI TV')" class="rail-btn tv-focusable w-full py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-200">
                           <div class="w-7 h-7 rounded-lg bg-electric-blue/20 border border-electric-blue/40 flex items-center justify-center text-electric-blue">
                               <i data-lucide="tv" class="w-4 h-4"></i>
                           </div>
                           <span class="text-[9px] font-bold uppercase">CANLI TV</span>
                       </button>
 
-                      <button onclick="selectRail(this, 'movies', 'FİLMLER')" class="rail-btn w-full py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-200">
+                      <button data-rail="movies" onclick="selectRail(this, 'movies', 'FİLMLER')" class="rail-btn tv-focusable w-full py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-200">
                           <div class="w-7 h-7 rounded-lg bg-indigo-500/20 border border-indigo-400/35 flex items-center justify-center text-indigo-300">
                               <i data-lucide="film" class="w-4 h-4"></i>
                           </div>
                           <span class="text-[9px] font-bold uppercase">FİLMLER</span>
                       </button>
 
-                      <button onclick="selectRail(this, 'series', 'DİZİLER')" class="rail-btn w-full py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-200">
+                      <button data-rail="series" onclick="selectRail(this, 'series', 'DİZİLER')" class="rail-btn tv-focusable w-full py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-200">
                           <div class="w-7 h-7 rounded-lg bg-purple-500/20 border border-purple-400/35 flex items-center justify-center text-purple-300">
                               <i data-lucide="clapperboard" class="w-4 h-4"></i>
                           </div>
                           <span class="text-[9px] font-bold uppercase">DİZİLER</span>
                       </button>
 
-                      <button onclick="selectRail(this, 'favorites', 'FAVORİLER')" class="rail-btn w-full py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-200">
+                      <button data-rail="favorites" onclick="selectRail(this, 'favorites', 'FAVORİLER')" class="rail-btn tv-focusable w-full py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-200">
                           <div class="w-7 h-7 rounded-lg bg-vip-gold/20 border border-vip-gold/40 flex items-center justify-center text-vip-gold">
                               <i data-lucide="star" class="w-4 h-4"></i>
                           </div>
                           <span class="text-[9px] font-bold uppercase">FAVORİLER</span>
                       </button>
 
-                      <button onclick="selectRail(this, 'refresh', 'YENİLE')" class="rail-btn w-full py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-200">
+                      <button data-rail="refresh" onclick="selectRail(this, 'refresh', 'YENİLE')" class="rail-btn tv-focusable w-full py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-200">
                           <div class="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400">
                               <i data-lucide="refresh-cw" class="w-4 h-4"></i>
                           </div>
                           <span class="text-[9px] font-bold uppercase">YENİLE</span>
                       </button>
 
-                      <button onclick="selectRail(this, 'settings', 'AYARLAR')" class="rail-btn w-full py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-200">
+                      <button data-rail="settings" onclick="selectRail(this, 'settings', 'AYARLAR')" class="rail-btn tv-focusable w-full py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-200">
                           <div class="w-7 h-7 rounded-lg bg-slate-500/20 border border-slate-400/35 flex items-center justify-center text-slate-300">
                               <i data-lucide="settings" class="w-4 h-4"></i>
                           </div>
@@ -280,7 +296,7 @@ jobs:
                       </button>
                   </nav>
 
-                  <button onclick="openAccountManager()" class="rail-btn w-full flex flex-col items-center gap-1 py-1.5 px-1 rounded-xl" title="Hesap Değiştir">
+                  <button onclick="openAccountManager()" class="rail-btn tv-focusable w-full flex flex-col items-center gap-1 py-1.5 px-1 rounded-xl" title="Hesap Değiştir">
                       <div class="w-8 h-8 rounded-xl bg-vip-gold/15 border border-vip-gold/40 flex items-center justify-center text-vip-gold">
                           <i data-lucide="users" class="w-4 h-4"></i>
                       </div>
@@ -288,81 +304,84 @@ jobs:
                   </button>
               </aside>
 
-              <!-- Sağ Ana Çalışma Alanı -->
-              <div class="flex-1 min-w-0 relative h-full overflow-hidden">
-                  <header class="absolute top-0 inset-x-0 z-20 flex items-center justify-between px-4 sm:px-7 py-2.5 bg-gradient-to-b from-oled-black via-oled-black/85 to-transparent pointer-events-none">
+              <!-- =========================================================================
+                   3. SAĞ ANA ÇALIŞMA ALANI (GERÇEK SUNUCU YAYINLARI)
+              ========================================================================== -->
+              <div class="flex-1 relative h-full overflow-hidden">
+                  <!-- Üst Durum Çubuğu -->
+                  <header class="absolute top-0 inset-x-0 z-20 flex items-center justify-between px-4 sm:px-7 py-3 bg-gradient-to-b from-oled-black/90 via-oled-black/40 to-transparent pointer-events-none">
                       <div class="flex items-center gap-2 pointer-events-auto min-w-0">
-                          <span id="active-section-title" class="px-3 py-1 rounded-full bg-oled-deep/90 border border-electric-cyan/35 text-xs font-extrabold tracking-wide text-electric-cyan truncate">
+                          <span id="active-section-title" class="px-3 py-1 rounded-full bg-oled-deep/90 border border-electric-cyan/35 text-xs font-extrabold tracking-wide text-electric-cyan shrink-0">
                               PASATV GLAS — ANA SAYFA
                           </span>
-                          <span id="server-live-counts" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-[11px] font-bold text-emerald-400 shrink-0">
-                              ● Sunucu Bekleniyor
+                          <span id="server-live-counts" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-[11px] font-bold text-emerald-400 truncate">
+                              ● Sunucu Hazır
                           </span>
                       </div>
 
                       <div class="flex items-center gap-2 pointer-events-auto shrink-0">
-                          <button onclick="openAccountManager()" class="px-3 py-1 rounded-full bg-vip-gold/20 hover:bg-vip-gold/30 border border-vip-gold/40 text-vip-gold text-xs font-extrabold flex items-center gap-1.5">
+                          <button onclick="openAccountManager()" class="tv-focusable px-3 py-1 rounded-full bg-vip-gold/20 hover:bg-vip-gold/30 border border-vip-gold/40 text-vip-gold text-xs font-extrabold flex items-center gap-1.5">
                               <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
                               <span id="header-active-username">Misafir</span>
                           </button>
                       </div>
                   </header>
 
-                  <!-- 1. Ana Sayfa Slayt -->
+                  <!-- 3A. ANA SAYFA: SON EKLENEN 10 GERÇEK İÇERİK SLAYTI (TAM PARLAK AFİŞLER) -->
                   <main id="view-home" class="relative w-full h-full overflow-hidden">
                       <div id="hero-slider-track" class="relative w-full h-full">
                           <div class="h-full flex flex-col items-center justify-center text-center p-6 space-y-3">
                               <div class="w-12 h-12 rounded-full border-4 border-electric-cyan/20 border-t-electric-cyan animate-spin"></div>
-                              <p class="text-sm font-bold text-slate-300">Sunucu yayınları bekleniyor...</p>
+                              <p class="text-sm font-bold text-slate-300">Sunucu yayınları yükleniyor...</p>
                           </div>
                       </div>
-                      <div class="absolute bottom-6 left-6 sm:left-14 right-6 sm:right-14 z-20 flex items-center justify-between gap-4">
+                      <div class="absolute bottom-6 left-6 sm:left-12 right-6 sm:right-12 z-20 flex items-center justify-between gap-4">
                           <div id="hero-slider-dots" class="flex items-center gap-2 flex-wrap"></div>
-                          <div class="flex items-center gap-2 shrink-0">
-                              <button id="hero-prev-btn" onclick="stepHeroSlide(-1)" class="w-10 h-10 rounded-full bg-oled-deep/85 hover:bg-electric-cyan hover:text-oled-black border border-white/15 flex items-center justify-center text-white">
+                          <div class="flex items-center gap-2">
+                              <button onclick="stepHeroSlide(-1)" class="tv-focusable w-10 h-10 rounded-full bg-oled-deep/85 hover:bg-electric-cyan hover:text-oled-black border border-white/20 flex items-center justify-center text-white">
                                   <i data-lucide="chevron-left" class="w-5 h-5"></i>
                               </button>
-                              <button id="hero-next-btn" onclick="stepHeroSlide(1)" class="w-10 h-10 rounded-full bg-oled-deep/85 hover:bg-electric-cyan hover:text-oled-black border border-white/15 flex items-center justify-center text-white">
+                              <button onclick="stepHeroSlide(1)" class="tv-focusable w-10 h-10 rounded-full bg-oled-deep/85 hover:bg-electric-cyan hover:text-oled-black border border-white/20 flex items-center justify-center text-white">
                                   <i data-lucide="chevron-right" class="w-5 h-5"></i>
                               </button>
                           </div>
                       </div>
                   </main>
 
-                  <!-- 2. Canlı TV -->
+                  <!-- 3B. CANLI TV: SOL BUKET ŞERİDİ + KANAL LİSTESİ + OYNATICI & INFO BAR -->
                   <main id="view-live" class="hidden w-full h-full pt-14 flex flex-row overflow-hidden bg-oled-black">
-                      <aside class="w-36 sm:w-52 lg:w-56 glass-rail border-r border-white/10 p-2 flex flex-col gap-1.5 overflow-y-auto thin-scrollbar shrink-0">
-                          <div class="flex items-center justify-between px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                      <aside class="w-44 sm:w-56 lg:w-64 glass-rail border-r border-white/10 p-2.5 flex flex-col gap-1.5 overflow-y-auto thin-scrollbar shrink-0">
+                          <div class="flex items-center justify-between px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
                               <span>Buketler</span>
                               <span id="live-total-count" class="text-electric-cyan">0</span>
                           </div>
                           <div id="live-bouquet-list" class="flex flex-col gap-1.5 w-full"></div>
                       </aside>
 
-                      <section class="w-48 sm:w-72 lg:w-80 min-w-0 bg-oled-deep/45 border-r border-white/10 flex flex-col shrink-0 h-full overflow-hidden">
+                      <section class="w-52 sm:w-72 lg:w-80 bg-oled-deep/45 border-r border-white/10 flex flex-col shrink-0 h-full overflow-hidden">
                           <div class="p-2.5 border-b border-white/10 bg-oled-black/50 space-y-2 shrink-0">
                               <div class="flex items-center justify-between gap-1">
                                   <span id="live-active-bouquet-title" class="text-[11px] font-extrabold uppercase text-white truncate">Tümü</span>
-                                  <button onclick="toggleLiveFavOnly()" id="live-fav-btn" class="px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-[10px] font-bold text-vip-gold flex items-center gap-1 shrink-0">
+                                  <button onclick="toggleLiveFavOnly()" id="live-fav-btn" class="tv-focusable px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-[10px] font-bold text-vip-gold flex items-center gap-1 shrink-0">
                                       <i data-lucide="star" class="w-3 h-3"></i> Favori
                                   </button>
                               </div>
                               <div class="relative">
                                   <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2"></i>
-                                  <input id="live-search-input" type="text" oninput="renderLiveChannels()" placeholder="Kanal ara..." class="w-full bg-oled-black/80 border border-white/10 rounded-xl pl-8 pr-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:border-electric-cyan outline-none">
+                                  <input id="live-search-input" type="text" oninput="renderLiveChannels()" placeholder="Kanal ara..." class="tv-focusable w-full bg-oled-black/80 border border-white/10 rounded-xl pl-8 pr-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:border-electric-cyan outline-none">
                               </div>
                           </div>
                           <div id="live-channel-list" class="flex-1 overflow-y-auto thin-scrollbar p-2 space-y-1.5"></div>
                       </section>
 
-                      <section class="flex-1 min-w-0 flex flex-col bg-oled-black overflow-y-auto thin-scrollbar">
+                      <section class="flex-1 flex flex-col bg-oled-black overflow-y-auto thin-scrollbar">
                           <div id="live-player-container" class="relative w-full aspect-video max-h-[60vh] bg-black border-b border-white/10 overflow-hidden shrink-0">
                               <video id="live-video-player" class="w-full h-full object-contain bg-black" playsinline autoplay controls></video>
                               <div id="live-player-spinner" class="hidden absolute inset-0 bg-black/75 flex flex-col items-center justify-center gap-2 z-20 pointer-events-none">
                                   <div class="w-10 h-10 rounded-full border-4 border-electric-cyan/25 border-t-electric-cyan animate-spin"></div>
                                   <span id="live-spinner-text" class="text-xs font-bold text-electric-cyan">Canlı akış bağlanıyor...</span>
                               </div>
-                              <div class="absolute top-0 inset-x-0 p-2.5 sm:p-4 bg-gradient-to-b from-black/90 via-black/45 to-transparent flex items-center justify-between gap-2 pointer-events-none z-10">
+                              <div class="absolute top-0 inset-x-0 p-2.5 sm:p-4 bg-gradient-to-b from-black/85 via-black/40 to-transparent flex items-center justify-between gap-2 pointer-events-none z-10">
                                   <div class="flex items-center gap-2.5 min-w-0">
                                       <img id="osd-channel-logo" src="https://placehold.co/64x64/0A0E27/00E5FF?text=TV" onerror="this.src='https://placehold.co/64x64/0A0E27/00E5FF?text=TV'" alt="Logo" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl object-contain bg-white/10 p-1 border border-white/15 shrink-0">
                                       <div class="min-w-0">
@@ -377,16 +396,17 @@ jobs:
                                       </div>
                                   </div>
                                   <div class="flex items-center gap-1.5 pointer-events-auto shrink-0">
-                                      <button onclick="toggleCurrentLiveFavorite()" id="osd-fav-btn" class="p-2 rounded-xl bg-vip-gold/20 hover:bg-vip-gold/30 border border-vip-gold/40 text-vip-gold" title="Favorilere Ekle/Çıkar">
+                                      <button onclick="toggleCurrentLiveFavorite()" id="osd-fav-btn" class="tv-focusable p-2 rounded-xl bg-vip-gold/20 hover:bg-vip-gold/30 border border-vip-gold/40 text-vip-gold" title="Favorilere Ekle/Çıkar">
                                           <i data-lucide="star" class="w-4 h-4"></i>
                                       </button>
-                                      <button onclick="togglePlayerFullscreen()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white" title="Tam Ekran">
+                                      <button onclick="togglePlayerFullscreen()" class="tv-focusable p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white" title="Tam Ekran">
                                           <i data-lucide="maximize-2" class="w-4 h-4"></i>
                                       </button>
                                   </div>
                               </div>
                           </div>
 
+                          <!-- Alt Info Bar & Canlı EPG Yayın Akışı -->
                           <div class="p-3 sm:p-5 space-y-3">
                               <div class="p-3.5 rounded-2xl bg-gradient-to-r from-[#12193E] via-[#0B0F26] to-[#080B1A] border border-electric-cyan/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                   <div class="min-w-0 space-y-0.5">
@@ -398,10 +418,10 @@ jobs:
                                       <p id="osd-epg-next" class="text-xs text-slate-400 truncate">Sonraki program: —</p>
                                   </div>
                                   <div class="flex items-center gap-2 shrink-0">
-                                      <button onclick="stepLiveChannel(-1)" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white flex items-center gap-1">
+                                      <button onclick="stepLiveChannel(-1)" class="tv-focusable px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white flex items-center gap-1">
                                           <i data-lucide="chevron-up" class="w-4 h-4"></i> Önceki
                                       </button>
-                                      <button onclick="stepLiveChannel(1)" class="px-3 py-2 rounded-xl bg-electric-cyan text-oled-black text-xs font-extrabold flex items-center gap-1">
+                                      <button onclick="stepLiveChannel(1)" class="tv-focusable px-3 py-2 rounded-xl bg-electric-cyan text-oled-black text-xs font-extrabold flex items-center gap-1">
                                           Sonraki <i data-lucide="chevron-down" class="w-4 h-4"></i>
                                       </button>
                                   </div>
@@ -411,91 +431,97 @@ jobs:
                       </section>
                   </main>
 
-                  <!-- 3. Filmler -->
-                  <main id="view-movies" class="hidden w-full h-full pt-16 flex flex-row overflow-hidden bg-oled-black">
-                      <aside class="w-36 sm:w-52 lg:w-56 glass-rail border-r border-white/10 p-2 flex flex-col gap-1.5 overflow-y-auto thin-scrollbar shrink-0">
-                          <div class="flex items-center justify-between px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                              <span>Kategoriler</span>
-                              <span id="movies-cat-count" class="text-electric-cyan">0</span>
+                  <!-- 3C. FİLMLER (VOD) — GENİŞ KATEGORİ SÜTUNU & TEMİZ POSTER KARTLARI -->
+                  <main id="view-movies" class="hidden w-full h-full pt-14 flex flex-row overflow-hidden bg-oled-black">
+                      <aside class="w-52 sm:w-64 lg:w-72 glass-rail border-r border-white/10 p-2.5 flex flex-col gap-1.5 overflow-y-auto thin-scrollbar shrink-0">
+                          <div class="flex items-center justify-between px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-300 border-b border-white/10 mb-1">
+                              <span>Film Kategorileri</span>
+                              <span id="movies-cat-count" class="px-2 py-0.5 rounded bg-electric-cyan/20 text-electric-cyan">0</span>
                           </div>
                           <div id="movies-category-list" class="flex flex-col gap-1.5 w-full"></div>
                       </aside>
-                      <div class="flex-1 min-w-0 h-full overflow-y-auto thin-scrollbar p-3.5 sm:p-6 space-y-6">
+                      <div class="flex-1 h-full overflow-y-auto thin-scrollbar p-4 sm:p-6 space-y-6">
                           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                              <div class="min-w-0">
+                              <div>
                                   <span class="inline-block px-2.5 py-0.5 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-extrabold uppercase">Son Eklenen Filmler En Üstte</span>
-                                  <h2 id="movies-heading" class="text-lg sm:text-2xl font-extrabold text-white mt-1 leading-snug">Filmler</h2>
+                                  <h2 id="movies-heading" class="text-xl sm:text-2xl font-extrabold text-white mt-1">Filmler</h2>
                               </div>
-                              <div class="relative w-full sm:w-72 shrink-0">
+                              <div class="relative w-full sm:w-72">
                                   <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                                  <input id="movies-search-input" type="text" oninput="onVodSearchInput('movie')" placeholder="Film ara..." class="w-full bg-oled-deep/80 border border-white/15 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-slate-400 focus:border-electric-cyan outline-none">
+                                  <input id="movies-search-input" type="text" oninput="resetMoviePageAndRender()" placeholder="Film ara..." class="tv-focusable w-full bg-oled-deep/80 border border-white/15 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-slate-400 focus:border-electric-cyan outline-none">
                               </div>
                           </div>
-                          <section class="space-y-3 min-w-0">
+                          <section class="space-y-3">
                               <h3 class="text-sm font-extrabold text-white flex items-center gap-2"><span class="w-1.5 h-5 rounded-full bg-emerald-400"></span><span>SON EKLENEN FİLMLER</span></h3>
-                              <div id="movies-latest-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-3.5 items-stretch"></div>
+                              <div id="movies-latest-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-4"></div>
                           </section>
-                          <section class="space-y-3 pt-3 border-t border-white/10 min-w-0">
-                              <div class="flex items-center justify-between gap-2">
+                          <section class="space-y-3 pt-2 border-t border-white/10 pb-10">
+                              <div class="flex items-center justify-between">
                                   <h3 class="text-sm font-extrabold text-white flex items-center gap-2"><span class="w-1.5 h-5 rounded-full bg-electric-cyan"></span><span>TÜM FİLMLER</span></h3>
-                                  <span id="movies-result-count" class="text-xs font-bold text-slate-400"></span>
+                                  <span id="movies-showing-count" class="text-xs font-bold text-slate-400"></span>
                               </div>
-                              <div id="movies-all-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-3.5 items-stretch"></div>
-                              <div id="movies-load-more-wrap" class="hidden pt-2 pb-10 text-center">
-                                  <button onclick="loadMoreVod('movie')" class="px-5 py-2.5 rounded-xl bg-electric-cyan/20 hover:bg-electric-cyan/30 border border-electric-cyan/50 text-xs font-extrabold text-electric-cyan">Daha Fazla Film Göster</button>
+                              <div id="movies-all-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-4"></div>
+                              <div id="movies-load-more-wrap" class="hidden pt-4 text-center">
+                                  <button onclick="loadMoreMovies()" class="tv-focusable px-6 py-2.5 rounded-2xl bg-electric-cyan/20 hover:bg-electric-cyan hover:text-oled-black border border-electric-cyan/50 text-xs font-extrabold text-electric-cyan transition-all">
+                                      Daha Fazla Film Yükle (+60)
+                                  </button>
                               </div>
                           </section>
                       </div>
                   </main>
 
-                  <!-- 4. Diziler -->
-                  <main id="view-series" class="hidden w-full h-full pt-16 flex flex-row overflow-hidden bg-oled-black">
-                      <aside class="w-36 sm:w-52 lg:w-56 glass-rail border-r border-white/10 p-2 flex flex-col gap-1.5 overflow-y-auto thin-scrollbar shrink-0">
-                          <div class="flex items-center justify-between px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                              <span>Kategoriler</span>
-                              <span id="series-cat-count" class="text-purple-300">0</span>
+                  <!-- 3D. DİZİLER — GENİŞ KATEGORİ SÜTUNU & TEMİZ POSTER KARTLARI -->
+                  <main id="view-series" class="hidden w-full h-full pt-14 flex flex-row overflow-hidden bg-oled-black">
+                      <aside class="w-52 sm:w-64 lg:w-72 glass-rail border-r border-white/10 p-2.5 flex flex-col gap-1.5 overflow-y-auto thin-scrollbar shrink-0">
+                          <div class="flex items-center justify-between px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-300 border-b border-white/10 mb-1">
+                              <span>Dizi Kategorileri</span>
+                              <span id="series-cat-count" class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300">0</span>
                           </div>
                           <div id="series-category-list" class="flex flex-col gap-1.5 w-full"></div>
                       </aside>
-                      <div class="flex-1 min-w-0 h-full overflow-y-auto thin-scrollbar p-3.5 sm:p-6 space-y-6">
+                      <div class="flex-1 h-full overflow-y-auto thin-scrollbar p-4 sm:p-6 space-y-6">
                           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                              <div class="min-w-0">
+                              <div>
                                   <span class="inline-block px-2.5 py-0.5 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-extrabold uppercase">Son Eklenen Diziler En Üstte</span>
-                                  <h2 id="series-heading" class="text-lg sm:text-2xl font-extrabold text-white mt-1 leading-snug">Diziler</h2>
+                                  <h2 id="series-heading" class="text-xl sm:text-2xl font-extrabold text-white mt-1">Diziler</h2>
                               </div>
-                              <div class="relative w-full sm:w-72 shrink-0">
+                              <div class="relative w-full sm:w-72">
                                   <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                                  <input id="series-search-input" type="text" oninput="onVodSearchInput('series')" placeholder="Dizi ara..." class="w-full bg-oled-deep/80 border border-white/15 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-slate-400 focus:border-purple-400 outline-none">
+                                  <input id="series-search-input" type="text" oninput="resetSeriesPageAndRender()" placeholder="Dizi ara..." class="tv-focusable w-full bg-oled-deep/80 border border-white/15 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-slate-400 focus:border-purple-400 outline-none">
                               </div>
                           </div>
-                          <section class="space-y-3 min-w-0">
+                          <section class="space-y-3">
                               <h3 class="text-sm font-extrabold text-white flex items-center gap-2"><span class="w-1.5 h-5 rounded-full bg-emerald-400"></span><span>SON EKLENEN DİZİLER</span></h3>
-                              <div id="series-latest-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-3.5 items-stretch"></div>
+                              <div id="series-latest-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-4"></div>
                           </section>
-                          <section class="space-y-3 pt-3 border-t border-white/10 min-w-0">
-                              <div class="flex items-center justify-between gap-2">
+                          <section class="space-y-3 pt-2 border-t border-white/10 pb-10">
+                              <div class="flex items-center justify-between">
                                   <h3 class="text-sm font-extrabold text-white flex items-center gap-2"><span class="w-1.5 h-5 rounded-full bg-purple-400"></span><span>TÜM DİZİLER</span></h3>
-                                  <span id="series-result-count" class="text-xs font-bold text-slate-400"></span>
+                                  <span id="series-showing-count" class="text-xs font-bold text-slate-400"></span>
                               </div>
-                              <div id="series-all-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-3.5 items-stretch"></div>
-                              <div id="series-load-more-wrap" class="hidden pt-2 pb-10 text-center">
-                                  <button onclick="loadMoreVod('series')" class="px-5 py-2.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/50 text-xs font-extrabold text-purple-200">Daha Fazla Dizi Göster</button>
+                              <div id="series-all-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-4"></div>
+                              <div id="series-load-more-wrap" class="hidden pt-4 text-center">
+                                  <button onclick="loadMoreSeries()" class="tv-focusable px-6 py-2.5 rounded-2xl bg-purple-500/20 hover:bg-purple-500 hover:text-white border border-purple-400/50 text-xs font-extrabold text-purple-200 transition-all">
+                                      Daha Fazla Dizi Yükle (+60)
+                                  </button>
                               </div>
                           </section>
                       </div>
                   </main>
 
-                  <!-- 5. Ayarlar -->
-                  <main id="view-settings" class="hidden w-full h-full pt-16 overflow-y-auto thin-scrollbar p-4 sm:p-6 lg:p-8 bg-oled-black relative">
+                  <!-- 3E. AYARLAR: 4 SÜTUNLU TV KUTUCUK IZGARASI (21 ÖZELLİK AKTİF) & ALTTA MAC ADRESİ -->
+                  <main id="view-settings" class="hidden w-full h-full pt-14 overflow-y-auto thin-scrollbar p-4 sm:p-6 lg:p-8 bg-oled-black relative">
                       <div class="max-w-6xl mx-auto h-full flex flex-col justify-between gap-5 pb-4">
                           <div class="flex items-center justify-between pt-1">
-                              <button id="settings-back-btn" onclick="selectRail(document.querySelector('.rail-btn'), 'home', 'ANA SAYFA')" class="w-11 h-11 rounded-2xl bg-oled-deep/85 hover:bg-electric-cyan/20 border border-electric-cyan/35 flex items-center justify-center text-electric-cyan">
+                              <button onclick="selectRail(document.querySelector('[data-rail=home]'), 'home', 'ANA SAYFA')" class="tv-focusable w-11 h-11 rounded-2xl bg-oled-deep/85 hover:bg-electric-cyan/20 border border-electric-cyan/35 flex items-center justify-center text-electric-cyan">
                                   <i data-lucide="corner-up-left" class="w-5 h-5"></i>
                               </button>
                               <h2 class="text-xl sm:text-2xl font-extrabold bg-gradient-to-r from-white via-electric-cyan to-vip-gold bg-clip-text text-transparent">Ayarlar</h2>
                               <div class="w-11"></div>
                           </div>
+
                           <div id="settings-tiles-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
                           <div class="text-center pt-2">
                               <span class="inline-flex items-center gap-2 px-5 py-2 rounded-2xl bg-oled-deep/80 border border-electric-cyan/30 text-sm sm:text-lg font-extrabold tracking-wider text-white">
                                   <span class="text-electric-cyan">Mac Adresi:</span>
@@ -506,12 +532,14 @@ jobs:
                   </main>
               </div>
 
-              <!-- Film & Dizi Oynatıcı Modalı -->
-              <div id="vod-player-modal" class="hidden fixed inset-0 z-[90] bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+              <!-- =========================================================================
+                   4. FİLM & DİZİ DETAY / BÖLÜM SEÇİCİ & OYNATICI MODALI
+              ========================================================================== -->
+              <div id="vod-player-modal" class="hidden fixed inset-0 z-[90] bg-black/90 flex items-center justify-center p-3 sm:p-6">
                   <div class="max-w-4xl w-full rounded-3xl bg-oled-deep border border-electric-cyan/35 overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
                       <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
                           <h3 id="vod-modal-title" class="text-sm sm:text-lg font-extrabold text-white truncate">İçerik Oynatıcı</h3>
-                          <button id="vod-close-btn" onclick="closeVodModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+                          <button onclick="closeVodModal()" class="tv-focusable p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
                       </div>
                       <div class="relative w-full aspect-video bg-black shrink-0">
                           <video id="vod-video-player" class="w-full h-full object-contain bg-black" controls playsinline></video>
@@ -529,21 +557,36 @@ jobs:
                       'http://conimonitv.xyz:8080',
                       'http://vpnpremiumtv.xyz:8080'
                   ];
+
                   const STORAGE_KEYS = {
                       ACCOUNTS: 'pasatv_glas_accounts_v2',
                       ACTIVE_USER: 'pasatv_glas_active_user_v2',
                       FAVS: 'pasatv_glas_favs_v2',
                       MAC: 'pasatv_glas_mac_v2',
                       LANG: 'pasatv_glas_lang_v2',
-                      SETTINGS: 'pasatv_glas_settings_v2'
+                      SETTINGS: 'pasatv_glas_settings_v2',
+                      CACHE_PREFIX: 'pasatv_glas_cache_v3_'
                   };
-                  const VOD_PAGE_SIZE = 36;
 
                   let ACTIVE_PORTAL_URL = '';
                   let ACTIVE_ACCOUNT = null;
                   let SAVED_ACCOUNTS = JSON.parse(localStorage.getItem(STORAGE_KEYS.ACCOUNTS) || '[]');
                   let SAVED_FAVS = JSON.parse(localStorage.getItem(STORAGE_KEYS.FAVS) || '{"live":[],"movies":[],"series":[]}');
-                  let APP_SETTINGS = JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS) || '{"streamFormat":"m3u8","liveSort":"server","autoRefresh":true}');
+                  let APP_SETTINGS = JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS) || JSON.stringify({
+                      vpnMode: 'Otomatik',
+                      parentalLocked: false,
+                      layoutMode: 'Modern Cam',
+                      hideLiveCats: false,
+                      hideVodCats: false,
+                      hideSeriesCats: false,
+                      liveSort: 'server',
+                      streamFormat: 'm3u8',
+                      externalPlayer: 'Dahili Oynatıcı',
+                      autoRefresh: true,
+                      timeFormat: '24 Saat',
+                      subtitleStyle: 'Beyaz / Gölge',
+                      deviceType: 'Android TV / Box'
+                  }));
 
                   let LIVE_BOUQUETS = [];
                   let LIVE_CHANNELS = [];
@@ -552,246 +595,22 @@ jobs:
                   let SERIES_CATEGORIES = [];
                   let SERIES_ITEMS = [];
                   let HERO_SLIDES = [];
-                  const VOD_ITEM_MAP = new Map();
 
                   let selectedBouquetId = 'all';
                   let liveFavOnly = false;
                   let currentLiveChannel = null;
                   let selectedMovieCatId = 'all';
                   let selectedSeriesCatId = 'all';
-                  let moviesDisplayLimit = VOD_PAGE_SIZE;
-                  let seriesDisplayLimit = VOD_PAGE_SIZE;
+                  let moviesVisibleLimit = 60;
+                  let seriesVisibleLimit = 60;
                   let currentSlideIdx = 0;
                   let slideInterval = null;
                   let liveHls = null;
 
-                  function refreshIcons(rootEl) {
-                      if (!window.lucide) return;
-                      if (rootEl) lucide.createIcons({ root: rootEl });
-                      else lucide.createIcons();
-                  }
-
-                  function isElementVisible(el) {
-                      if (!el) return false;
-                      if (el.offsetParent === null && el.tagName !== 'BODY') return false;
-                      let cur = el;
-                      while (cur && cur !== document.body) {
-                          if (cur.classList && cur.classList.contains('hidden')) return false;
-                          const style = window.getComputedStyle(cur);
-                          if (style.display === 'none' || style.visibility === 'hidden') return false;
-                          cur = cur.parentElement;
-                      }
-                      const rect = el.getBoundingClientRect();
-                      return rect.width > 0 && rect.height > 0;
-                  }
-
-                  function markFocusableElements() {
-                      const candidates = document.querySelectorAll('button, [role="button"], input, select, a[href], [onclick]');
-                      candidates.forEach(el => {
-                          if (el.disabled) {
-                              el.removeAttribute('data-tv-focusable');
-                              el.removeAttribute('tabindex');
-                              return;
-                          }
-                          el.setAttribute('data-tv-focusable', 'true');
-                          if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
-                          if (!el.dataset.tvFocusBound) {
-                              el.dataset.tvFocusBound = 'true';
-                              el.addEventListener('focus', () => {
-                                  document.querySelectorAll('.tv-focused').forEach(x => x.classList.remove('tv-focused'));
-                                  el.classList.add('tv-focused');
-                                  try { el.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (_) {}
-                              });
-                              el.addEventListener('blur', () => {
-                                  el.classList.remove('tv-focused');
-                              });
-                          }
-                      });
-                  }
-
-                  function getFocusableTargets() {
-                      markFocusableElements();
-                      const loginScreen = document.getElementById('login-screen');
-                      const vodModal = document.getElementById('vod-player-modal');
-                      let scope = document;
-                      if (loginScreen && isElementVisible(loginScreen)) scope = loginScreen;
-                      else if (vodModal && isElementVisible(vodModal)) scope = vodModal;
-                      return Array.from(scope.querySelectorAll('[data-tv-focusable="true"]')).filter(isElementVisible);
-                  }
-
-                  function focusElement(el, retries = 4) {
-                      if (!el) return;
-                      markFocusableElements();
-                      if (isElementVisible(el)) {
-                          try {
-                              el.focus({ preventScroll: true });
-                              el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-                          } catch (_) {}
-                          return;
-                      }
-                      if (retries > 0) {
-                          requestAnimationFrame(() => focusElement(el, retries - 1));
-                      }
-                  }
-
-                  function focusFirstInActiveView(preferredSelector = null) {
-                      requestAnimationFrame(() => {
-                          markFocusableElements();
-                          if (preferredSelector) {
-                              const pref = document.querySelector(preferredSelector);
-                              if (pref && isElementVisible(pref)) {
-                                  focusElement(pref);
-                                  return;
-                              }
-                          }
-                          const targets = getFocusableTargets();
-                          if (targets.length > 0) {
-                              const activeRail = document.querySelector('aside .rail-btn.active');
-                              focusElement(activeRail || targets[0]);
-                          }
-                      });
-                  }
-
-                  function navigateDpad(direction) {
-                      const targets = getFocusableTargets();
-                      if (targets.length === 0) return;
-
-                      const current = document.activeElement && targets.includes(document.activeElement)
-                          ? document.activeElement
-                          : document.querySelector('.tv-focused');
-
-                      if (!current) {
-                          focusElement(targets[0]);
-                          return;
-                      }
-
-                      const curRect = current.getBoundingClientRect();
-                      const curX = curRect.left + curRect.width / 2;
-                      const curY = curRect.top + curRect.height / 2;
-
-                      let bestEl = null;
-                      let bestScore = Infinity;
-
-                      for (const cand of targets) {
-                          if (cand === current) continue;
-                          const r = cand.getBoundingClientRect();
-                          const cx = r.left + r.width / 2;
-                          const cy = r.top + r.height / 2;
-                          const dx = cx - curX;
-                          const dy = cy - curY;
-
-                          let valid = false;
-                          let primaryDist = 0;
-                          let secondaryDist = 0;
-
-                          if (direction === 'left' && dx < -6) {
-                              valid = true;
-                              primaryDist = -dx;
-                              secondaryDist = Math.abs(dy);
-                          } else if (direction === 'right' && dx > 6) {
-                              valid = true;
-                              primaryDist = dx;
-                              secondaryDist = Math.abs(dy);
-                          } else if (direction === 'up' && dy < -6) {
-                              valid = true;
-                              primaryDist = -dy;
-                              secondaryDist = Math.abs(dx);
-                          } else if (direction === 'down' && dy > 6) {
-                              valid = true;
-                              primaryDist = dy;
-                              secondaryDist = Math.abs(dx);
-                          }
-
-                          if (!valid) continue;
-
-                          const isSameRowOrCol = (direction === 'left' || direction === 'right')
-                              ? Math.abs(dy) < Math.max(curRect.height, r.height) * 0.75
-                              : Math.abs(dx) < Math.max(curRect.width, r.width) * 0.75;
-
-                          const score = primaryDist + secondaryDist * (isSameRowOrCol ? 1.15 : 2.6);
-                          if (score < bestScore) {
-                              bestScore = score;
-                              bestEl = cand;
-                          }
-                      }
-
-                      if (bestEl) {
-                          focusElement(bestEl);
-                      }
-                  }
-
-                  function handleDpadBack() {
-                      const vodModal = document.getElementById('vod-player-modal');
-                      if (vodModal && isElementVisible(vodModal)) {
-                          closeVodModal();
-                          focusFirstInActiveView();
-                          return true;
-                      }
-                      const loginScreen = document.getElementById('login-screen');
-                      const loginCloseBtn = document.getElementById('login-close-btn');
-                      if (loginScreen && isElementVisible(loginScreen) && loginCloseBtn && isElementVisible(loginCloseBtn)) {
-                          closeLoginOverlay();
-                          focusFirstInActiveView();
-                          return true;
-                      }
-                      const settingsView = document.getElementById('view-settings');
-                      if (settingsView && isElementVisible(settingsView)) {
-                          selectRail(document.querySelector('.rail-btn'), 'home', 'ANA SAYFA');
-                          return true;
-                      }
-                      const homeView = document.getElementById('view-home');
-                      if (!homeView || !isElementVisible(homeView)) {
-                          selectRail(document.querySelector('.rail-btn'), 'home', 'ANA SAYFA');
-                          return true;
-                      }
-                      return false;
-                  }
-
-                  function setupTvRemoteListeners() {
-                      document.addEventListener('keydown', (e) => {
-                          const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
-                          const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
-
-                          if (e.key === 'ArrowLeft' || e.keyCode === 21) {
-                              if (!isTyping) {
-                                  e.preventDefault();
-                                  navigateDpad('left');
-                              }
-                          } else if (e.key === 'ArrowRight' || e.keyCode === 22) {
-                              if (!isTyping) {
-                                  e.preventDefault();
-                                  navigateDpad('right');
-                              }
-                          } else if (e.key === 'ArrowUp' || e.keyCode === 19) {
-                              if (!isTyping) {
-                                  e.preventDefault();
-                                  navigateDpad('up');
-                              }
-                          } else if (e.key === 'ArrowDown' || e.keyCode === 20) {
-                              if (!isTyping) {
-                                  e.preventDefault();
-                                  navigateDpad('down');
-                              }
-                          } else if (e.key === 'Enter' || e.key === 'Select' || e.keyCode === 23 || e.keyCode === 66) {
-                              if (!isTyping && document.activeElement && document.activeElement !== document.body) {
-                                  if (typeof document.activeElement.click === 'function') {
-                                      e.preventDefault();
-                                      document.activeElement.click();
-                                  }
-                              }
-                          } else if (e.key === 'Escape' || e.key === 'GoBack' || e.keyCode === 4 || e.keyCode === 461 || (e.key === 'Backspace' && !isTyping)) {
-                              if (handleDpadBack()) {
-                                  e.preventDefault();
-                              }
-                          }
-                      }, true);
-                  }
-
                   document.addEventListener('DOMContentLoaded', async () => {
-                      setupTvRemoteListeners();
-                      setupLivePlayerListeners();
-                      markFocusableElements();
-                      refreshIcons();
+                      if (window.lucide) lucide.createIcons();
+                      setupTvRemoteNavigation();
+
                       const mac = getOrCreateDeviceMac();
                       document.getElementById('login-mac-label').textContent = mac;
                       document.getElementById('settings-mac-address').textContent = mac;
@@ -804,21 +623,78 @@ jobs:
                       if (matched && matched.username && matched.password) {
                           document.getElementById('input-username').value = matched.username;
                           document.getElementById('input-password').value = matched.password;
-                          await authenticateAndLoadServer(matched.username, matched.password, matched.portalUrl || '');
+
+                          // Önbellek varsa 0.1 saniyede anında aç, arka planda sunucuyu tazele
+                          const restored = tryRestoreCachedContent(matched);
+                          if (restored) {
+                              document.getElementById('login-screen').classList.add('hidden');
+                              document.getElementById('login-close-btn').classList.remove('hidden');
+                              if (APP_SETTINGS.autoRefresh) {
+                                  loadAllRealServerContent(true);
+                              }
+                          } else {
+                              await authenticateAndLoadServer(matched.username, matched.password, matched.portalUrl || '');
+                          }
                       } else {
                           document.getElementById('login-screen').classList.remove('hidden');
-                          focusElement(document.getElementById('input-username'));
                       }
                   });
 
-                  function setupLivePlayerListeners() {
-                      const video = document.getElementById('live-video-player');
-                      const spinner = document.getElementById('live-player-spinner');
-                      if (!video || !spinner) return;
-                      const hideSpinner = () => spinner.classList.add('hidden');
-                      video.addEventListener('playing', hideSpinner);
-                      video.addEventListener('canplay', hideSpinner);
-                      video.addEventListener('error', hideSpinner);
+                  function tryRestoreCachedContent(account) {
+                      try {
+                          const raw = localStorage.getItem(STORAGE_KEYS.CACHE_PREFIX + account.username);
+                          if (!raw) return false;
+                          const cached = JSON.parse(raw);
+                          if (!cached || !Array.isArray(cached.LIVE_CHANNELS) || cached.LIVE_CHANNELS.length === 0) return false;
+
+                          ACTIVE_PORTAL_URL = cached.portalUrl || account.portalUrl || DYNAMIC_DNS_POOL[0];
+                          ACTIVE_ACCOUNT = { ...account, portalUrl: ACTIVE_PORTAL_URL };
+                          LIVE_BOUQUETS = cached.LIVE_BOUQUETS || [];
+                          LIVE_CHANNELS = cached.LIVE_CHANNELS || [];
+                          MOVIE_CATEGORIES = cached.MOVIE_CATEGORIES || [];
+                          MOVIE_ITEMS = cached.MOVIE_ITEMS || [];
+                          SERIES_CATEGORIES = cached.SERIES_CATEGORIES || [];
+                          SERIES_ITEMS = cached.SERIES_ITEMS || [];
+                          HERO_SLIDES = cached.HERO_SLIDES || [];
+
+                          document.getElementById('rail-active-username').textContent = account.username;
+                          document.getElementById('header-active-username').textContent = account.username;
+                          updateServerCountBadge();
+
+                          renderHeroSlider();
+                          renderLiveBouquets();
+                          renderLiveChannels();
+                          renderMoviesView();
+                          renderSeriesView();
+                          renderSettingsGrid();
+                          return true;
+                      } catch (_) {
+                          return false;
+                      }
+                  }
+
+                  function saveContentToCache() {
+                      if (!ACTIVE_ACCOUNT) return;
+                      try {
+                          const payload = {
+                              portalUrl: ACTIVE_PORTAL_URL,
+                              LIVE_BOUQUETS,
+                              LIVE_CHANNELS,
+                              MOVIE_CATEGORIES,
+                              MOVIE_ITEMS: MOVIE_ITEMS.slice(0, 1500),
+                              SERIES_CATEGORIES,
+                              SERIES_ITEMS: SERIES_ITEMS.slice(0, 1000),
+                              HERO_SLIDES
+                          };
+                          localStorage.setItem(STORAGE_KEYS.CACHE_PREFIX + ACTIVE_ACCOUNT.username, JSON.stringify(payload));
+                      } catch (_) {}
+                  }
+
+                  function updateServerCountBadge() {
+                      const countBadge = document.getElementById('server-live-counts');
+                      if (countBadge) {
+                          countBadge.textContent = `● ${LIVE_CHANNELS.length} Kanal • ${MOVIE_ITEMS.length} Film • ${SERIES_ITEMS.length} Dizi`;
+                      }
                   }
 
                   function getOrCreateDeviceMac() {
@@ -833,14 +709,11 @@ jobs:
 
                   function copyAssignedMac() {
                       const mac = getOrCreateDeviceMac();
-                      if (navigator.clipboard && navigator.clipboard.writeText) {
-                          navigator.clipboard.writeText(mac).catch(() => {});
-                      }
                       const ta = document.createElement('textarea');
                       ta.value = mac;
                       document.body.appendChild(ta);
                       ta.select();
-                      try { document.execCommand('copy'); } catch (_) {}
+                      document.execCommand('copy');
                       document.body.removeChild(ta);
                       showToast(`MAC adresi kopyalandı: ${mac}`, 'success');
                   }
@@ -851,14 +724,14 @@ jobs:
                       if (!inp) return;
                       inp.type = inp.type === 'password' ? 'text' : 'password';
                       if (icon) icon.setAttribute('data-lucide', inp.type === 'password' ? 'eye' : 'eye-off');
-                      refreshIcons(document.getElementById('member-login-form'));
+                      if (window.lucide) lucide.createIcons();
                   }
 
-                  async function smartHttpGetJson(url, timeoutMs = 4500) {
+                  async function smartHttpGetJson(url) {
                       try {
                           const capHttp = window.Capacitor?.Plugins?.CapacitorHttp;
                           if (capHttp && typeof capHttp.get === 'function') {
-                              const res = await capHttp.get({ url, connectTimeout: timeoutMs, readTimeout: timeoutMs });
+                              const res = await capHttp.get({ url, connectTimeout: 7000, readTimeout: 9000 });
                               if (res && res.data) {
                                   return typeof res.data === 'string' ? JSON.parse(res.data) : res.data;
                               }
@@ -866,7 +739,7 @@ jobs:
                       } catch (_) {}
 
                       const controller = new AbortController();
-                      const timer = setTimeout(() => controller.abort(), timeoutMs);
+                      const timer = setTimeout(() => controller.abort(), 7000);
                       try {
                           const resp = await fetch(url, { signal: controller.signal });
                           clearTimeout(timer);
@@ -884,13 +757,10 @@ jobs:
                           const capHttp = window.Capacitor?.Plugins?.CapacitorHttp;
                           let html = '';
                           if (capHttp && typeof capHttp.get === 'function') {
-                              const r = await capHttp.get({ url: 'https://pasatvapp.com/', connectTimeout: 3000, readTimeout: 3000 });
+                              const r = await capHttp.get({ url: 'https://pasatvapp.com/', connectTimeout: 4500, readTimeout: 4500 });
                               html = typeof r?.data === 'string' ? r.data : '';
                           } else {
-                              const controller = new AbortController();
-                              const t = setTimeout(() => controller.abort(), 3000);
-                              const res = await fetch('https://pasatvapp.com/', { cache: 'no-store', signal: controller.signal });
-                              clearTimeout(t);
+                              const res = await fetch('https://pasatvapp.com/', { cache: 'no-store' });
                               if (res.ok) html = await res.text();
                           }
                           const matches = html.match(/https?:\/\/[a-zA-Z0-9.-]+:\d{2,5}/g) || [];
@@ -929,18 +799,22 @@ jobs:
                           }
                       });
 
+                      // Paralel hızlı DNS kontrolü
                       let authenticatedPortal = '';
-                      const authResults = await Promise.all(
-                          candidates.map(async (baseUrl) => {
-                              const authUrl = `${baseUrl}/player_api.php?username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`;
-                              const data = await smartHttpGetJson(authUrl, 4500);
-                              if (data && data.user_info && String(data.user_info.auth) === '1') {
-                                  return baseUrl;
-                              }
-                              return null;
-                          })
-                      );
-                      authenticatedPortal = authResults.find(Boolean) || '';
+                      const checks = candidates.map(async (baseUrl) => {
+                          const authUrl = `${baseUrl}/player_api.php?username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`;
+                          const data = await smartHttpGetJson(authUrl);
+                          if (data && data.user_info && String(data.user_info.auth) === '1') {
+                              return baseUrl;
+                          }
+                          throw new Error('fail');
+                      });
+
+                      try {
+                          authenticatedPortal = await Promise.any(checks);
+                      } catch (_) {
+                          authenticatedPortal = '';
+                      }
 
                       submitBtn.disabled = false;
 
@@ -964,34 +838,29 @@ jobs:
                       document.getElementById('header-active-username').textContent = username;
                       renderSavedAccountsList();
 
-                      statusBox.textContent = 'Bağlantı başarılı! Canlı TV, Filmler ve Diziler yükleniyor...';
-                      await loadAllRealServerContent();
+                      statusBox.textContent = 'Bağlantı başarılı! Yayınlar yükleniyor...';
+                      await loadAllRealServerContent(false);
 
                       document.getElementById('login-screen').classList.add('hidden');
                       document.getElementById('login-close-btn').classList.remove('hidden');
                       statusBox.classList.add('hidden');
-                      showToast(`Hoş geldiniz, ${username}! Sunucu yayınları yüklendi.`, 'success');
-                      focusFirstInActiveView('#hero-slider-track .hero-slide.active button');
+                      showToast(`Hoş geldiniz, ${username}!`, 'success');
                   }
 
-                  async function loadAllRealServerContent() {
+                  async function loadAllRealServerContent(silent = false) {
                       if (!ACTIVE_ACCOUNT || !ACTIVE_PORTAL_URL) return;
                       const { username, password } = ACTIVE_ACCOUNT;
                       const apiBase = `${ACTIVE_PORTAL_URL}/player_api.php?username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`;
 
                       try {
                           const [liveCats, liveStreams, vodCats, vodStreams, seriesCats, seriesList] = await Promise.all([
-                              smartHttpGetJson(`${apiBase}&action=get_live_categories`, 8000).then(r => r || []),
-                              smartHttpGetJson(`${apiBase}&action=get_live_streams`, 10000).then(r => r || []),
-                              smartHttpGetJson(`${apiBase}&action=get_vod_categories`, 8000).then(r => r || []),
-                              smartHttpGetJson(`${apiBase}&action=get_vod_streams`, 12000).then(r => r || []),
-                              smartHttpGetJson(`${apiBase}&action=get_series_categories`, 8000).then(r => r || []),
-                              smartHttpGetJson(`${apiBase}&action=get_series`, 12000).then(r => r || [])
+                              smartHttpGetJson(`${apiBase}&action=get_live_categories`).then(r => r || []),
+                              smartHttpGetJson(`${apiBase}&action=get_live_streams`).then(r => r || []),
+                              smartHttpGetJson(`${apiBase}&action=get_vod_categories`).then(r => r || []),
+                              smartHttpGetJson(`${apiBase}&action=get_vod_streams`).then(r => r || []),
+                              smartHttpGetJson(`${apiBase}&action=get_series_categories`).then(r => r || []),
+                              smartHttpGetJson(`${apiBase}&action=get_series`).then(r => r || [])
                           ]);
-
-                          VOD_ITEM_MAP.clear();
-                          moviesDisplayLimit = VOD_PAGE_SIZE;
-                          seriesDisplayLimit = VOD_PAGE_SIZE;
 
                           const catMap = {};
                           (Array.isArray(liveCats) ? liveCats : []).forEach(c => { catMap[String(c.category_id)] = c.category_name; });
@@ -1022,21 +891,17 @@ jobs:
                           ];
 
                           MOVIE_ITEMS = (Array.isArray(vodStreams) ? vodStreams : [])
-                              .map(m => {
-                                  const obj = {
-                                      id: String(m.stream_id),
-                                      type: 'movie',
-                                      title: m.name || 'İsimsiz Film',
-                                      poster: m.stream_icon || '',
-                                      catId: String(m.category_id || ''),
-                                      categoryName: vodCatMap[String(m.category_id)] || 'Film',
-                                      rating: m.rating || '—',
-                                      ext: m.container_extension || 'mp4',
-                                      added: Number(m.added || 0)
-                                  };
-                                  VOD_ITEM_MAP.set(`movie:${obj.id}`, obj);
-                                  return obj;
-                              })
+                              .map(m => ({
+                                  id: String(m.stream_id),
+                                  type: 'movie',
+                                  title: m.name || 'İsimsiz Film',
+                                  poster: m.stream_icon || '',
+                                  catId: String(m.category_id || ''),
+                                  categoryName: vodCatMap[String(m.category_id)] || 'Film',
+                                  rating: m.rating || '—',
+                                  ext: m.container_extension || 'mp4',
+                                  added: Number(m.added || 0)
+                              }))
                               .sort((a, b) => b.added - a.added);
 
                           const serCatMap = {};
@@ -1049,20 +914,16 @@ jobs:
                           ];
 
                           SERIES_ITEMS = (Array.isArray(seriesList) ? seriesList : [])
-                              .map(s => {
-                                  const obj = {
-                                      id: String(s.series_id),
-                                      type: 'series',
-                                      title: s.name || 'İsimsiz Dizi',
-                                      poster: s.cover || '',
-                                      catId: String(s.category_id || ''),
-                                      categoryName: serCatMap[String(s.category_id)] || 'Dizi',
-                                      rating: s.rating || '—',
-                                      added: Number(s.last_modified || 0)
-                                  };
-                                  VOD_ITEM_MAP.set(`series:${obj.id}`, obj);
-                                  return obj;
-                              })
+                              .map(s => ({
+                                  id: String(s.series_id),
+                                  type: 'series',
+                                  title: s.name || 'İsimsiz Dizi',
+                                  poster: s.cover || '',
+                                  catId: String(s.category_id || ''),
+                                  categoryName: serCatMap[String(s.category_id)] || 'Dizi',
+                                  rating: s.rating || '—',
+                                  added: Number(s.last_modified || 0)
+                              }))
                               .sort((a, b) => b.added - a.added);
 
                           const combinedLatest = [
@@ -1082,22 +943,23 @@ jobs:
                                   rating: 'CANLI'
                               }));
 
-                          const countBadge = document.getElementById('server-live-counts');
-                          if (countBadge) countBadge.textContent = `● ${LIVE_CHANNELS.length} Kanal • ${MOVIE_ITEMS.length} Film • ${SERIES_ITEMS.length} Dizi`;
+                          updateServerCountBadge();
+                          saveContentToCache();
 
-                          currentSlideIdx = 0;
                           renderHeroSlider();
                           renderLiveBouquets();
                           renderLiveChannels();
                           renderMoviesView();
                           renderSeriesView();
                           renderSettingsGrid();
-                          markFocusableElements();
                       } catch (_) {
-                          showToast('Sunucu listeleri alınırken bir sorun oluştu.', 'warning');
+                          if (!silent) showToast('Sunucu listeleri alınırken bir sorun oluştu.', 'warning');
                       }
                   }
 
+                  /* =========================================================================
+                     ANA SAYFA SLAYT VİTRİNİ (KARANLIK EKRAN GİDERİLDİ — TAM PARLAK AFİŞ)
+                  ========================================================================= */
                   function renderHeroSlider() {
                       const track = document.getElementById('hero-slider-track');
                       const dots = document.getElementById('hero-slider-dots');
@@ -1108,19 +970,24 @@ jobs:
                           return;
                       }
                       track.innerHTML = HERO_SLIDES.map((item, idx) => `
-                          <div class="hero-slide ${idx === currentSlideIdx ? 'active' : ''} bg-gradient-to-br from-[#10183D] via-[#090D24] to-oled-black">
-                              ${item.poster ? `<img src="${item.poster}" decoding="async" onerror="this.style.display='none'" alt="" class="absolute right-0 top-0 h-full w-full sm:w-2/3 object-cover opacity-30">` : ''}
-                              <div class="absolute inset-0 bg-gradient-to-r from-oled-black via-oled-black/80 to-transparent"></div>
-                              <div class="absolute inset-0 bg-gradient-to-t from-oled-black via-transparent to-black/40"></div>
-                              <div class="relative z-10 h-full flex flex-col justify-end pb-20 sm:pb-24 px-6 sm:px-14 max-w-4xl space-y-3">
+                          <div class="hero-slide ${idx === currentSlideIdx ? 'active' : ''} bg-[#090D22]">
+                              ${item.poster ? `
+                                  <img src="${item.poster}" onerror="this.style.display='none'" alt=""
+                                       class="absolute right-0 top-0 h-full w-full sm:w-[68%] object-cover object-center opacity-95 brightness-105">
+                              ` : ''}
+                              <!-- Sadece sol metin okunurluğu için hafif kenar geçişi, sağdaki afiş tam parlak -->
+                              <div class="absolute inset-0 bg-gradient-to-r from-[#07080D] via-[#07080D]/65 to-transparent"></div>
+                              <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#07080D] via-[#07080D]/65 to-transparent"></div>
+
+                              <div class="relative z-10 h-full flex flex-col justify-end pb-20 sm:pb-24 px-6 sm:px-12 max-w-3xl space-y-3">
                                   <div class="flex items-center gap-2 flex-wrap">
-                                      <span class="px-2.5 py-1 rounded-lg bg-emerald-500 text-oled-black font-extrabold text-[10px] uppercase">YENİ EKLENDİ</span>
-                                      <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-slate-200 font-semibold text-xs">Kategori: <strong class="text-white">${escapeHtml(item.kindLabel)}</strong></span>
-                                      <span class="px-2.5 py-1 rounded-lg bg-electric-blue/25 border border-electric-cyan/40 text-electric-cyan font-semibold text-xs">Buket: <strong>${escapeHtml(item.categoryName)}</strong></span>
+                                      <span class="px-2.5 py-1 rounded-lg bg-emerald-500 text-oled-black font-extrabold text-[10px] uppercase shadow">YENİ EKLENDİ</span>
+                                      <span class="px-2.5 py-1 rounded-lg bg-oled-deep/90 border border-white/20 text-slate-100 font-semibold text-xs">Kategori: <strong class="text-white">${item.kindLabel}</strong></span>
+                                      <span class="px-2.5 py-1 rounded-lg bg-electric-blue/30 border border-electric-cyan/50 text-electric-cyan font-semibold text-xs">Buket: <strong>${item.categoryName}</strong></span>
                                   </div>
-                                  <h1 class="text-2xl sm:text-5xl font-extrabold text-white leading-tight">${escapeHtml(item.title)}</h1>
+                                  <h1 class="text-2xl sm:text-5xl font-extrabold text-white leading-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">${item.title}</h1>
                                   <div class="flex items-center gap-3 pt-2">
-                                      <button id="hero-play-btn-${idx}" onclick="playSlideItem(${idx})" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-electric-blue to-electric-cyan text-oled-black font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-lg">
+                                      <button onclick="playSlideItem(${idx})" class="tv-focusable px-6 py-3 rounded-2xl bg-gradient-to-r from-electric-blue to-electric-cyan text-oled-black font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-lg">
                                           <i data-lucide="play" class="w-4 h-4 fill-current"></i>
                                           <span>Hemen Oynat</span>
                                       </button>
@@ -1128,22 +995,16 @@ jobs:
                               </div>
                           </div>
                       `).join('');
-                      dots.innerHTML = HERO_SLIDES.map((_, idx) => `<button onclick="goToHeroSlide(${idx})" class="h-1.5 rounded-full transition-all ${idx === currentSlideIdx ? 'w-10 bg-electric-cyan' : 'w-4 bg-white/25'}"></button>`).join('');
-                      refreshIcons(track);
-                      markFocusableElements();
+                      dots.innerHTML = HERO_SLIDES.map((_, idx) => `<button onclick="goToHeroSlide(${idx})" class="tv-focusable h-2 rounded-full transition-all ${idx === currentSlideIdx ? 'w-10 bg-electric-cyan' : 'w-4 bg-white/35'}"></button>`).join('');
                       if (slideInterval) clearInterval(slideInterval);
-                      slideInterval = setInterval(() => stepHeroSlide(1), 5500);
+                      slideInterval = setInterval(() => stepHeroSlide(1), 5000);
+                      if (window.lucide) lucide.createIcons();
                   }
 
                   function goToHeroSlide(idx) {
                       if (HERO_SLIDES.length === 0) return;
                       currentSlideIdx = (idx + HERO_SLIDES.length) % HERO_SLIDES.length;
-                      const slides = document.querySelectorAll('#hero-slider-track .hero-slide');
-                      const dots = document.querySelectorAll('#hero-slider-dots button');
-                      slides.forEach((s, i) => s.classList.toggle('active', i === currentSlideIdx));
-                      dots.forEach((d, i) => {
-                          d.className = `h-1.5 rounded-full transition-all ${i === currentSlideIdx ? 'w-10 bg-electric-cyan' : 'w-4 bg-white/25'}`;
-                      });
+                      renderHeroSlider();
                   }
 
                   function stepHeroSlide(delta) { goToHeroSlide(currentSlideIdx + delta); }
@@ -1152,23 +1013,33 @@ jobs:
                       const item = HERO_SLIDES[idx];
                       if (!item) return;
                       if (item.type === 'live') {
-                          selectRail(document.querySelectorAll('.rail-btn')[1], 'live', 'CANLI TV');
+                          selectRail(document.querySelector('[data-rail=live]'), 'live', 'CANLI TV');
                           playLiveChannelById(item.id);
                       } else {
                           openVodItem(item);
                       }
                   }
 
+                  /* =========================================================================
+                     CANLI TV BUKETLER & KANALLAR (HIZLI LİSTELEME)
+                  ========================================================================= */
                   function renderLiveBouquets() {
                       const box = document.getElementById('live-bouquet-list');
                       if (!box) return;
                       document.getElementById('live-total-count').textContent = LIVE_CHANNELS.length;
-                      box.innerHTML = LIVE_BOUQUETS.map(b => {
+                      const visibleBouquets = APP_SETTINGS.hideLiveCats ? LIVE_BOUQUETS.slice(0, 2) : LIVE_BOUQUETS;
+
+                      const countsByCat = {};
+                      for (let i = 0; i < LIVE_CHANNELS.length; i++) {
+                          const cid = LIVE_CHANNELS[i].bouquetId;
+                          countsByCat[cid] = (countsByCat[cid] || 0) + 1;
+                      }
+
+                      box.innerHTML = visibleBouquets.map(b => {
                           const active = selectedBouquetId === b.id;
-                          const count = b.id === 'all' ? LIVE_CHANNELS.length : b.id === 'fav' ? LIVE_CHANNELS.filter(c => SAVED_FAVS.live.includes(c.id)).length : LIVE_CHANNELS.filter(c => c.bouquetId === b.id).length;
-                          return `<button onclick="selectLiveBouquet('${escapeJsAttr(b.id)}')" class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-bold transition-all w-full text-left ${active ? 'bg-gradient-to-r from-electric-blue/35 to-electric-cyan/25 text-white border border-electric-cyan/60' : 'bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 border border-transparent'}"><span class="truncate">${escapeHtml(b.name)}</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-electric-cyan shrink-0">${count}</span></button>`;
+                          const count = b.id === 'all' ? LIVE_CHANNELS.length : b.id === 'fav' ? SAVED_FAVS.live.length : (countsByCat[b.id] || 0);
+                          return `<button onclick="selectLiveBouquet('${b.id}')" class="tv-focusable flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-bold transition-all w-full text-left ${active ? 'bg-gradient-to-r from-electric-blue/35 to-electric-cyan/25 text-white border border-electric-cyan/60' : 'bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 border border-transparent'}"><span class="truncate">${b.name}</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-electric-cyan shrink-0">${count}</span></button>`;
                       }).join('');
-                      markFocusableElements();
                   }
 
                   function selectLiveBouquet(id) {
@@ -1192,24 +1063,24 @@ jobs:
                       const listEl = document.getElementById('live-channel-list');
                       if (!listEl) return;
                       const q = (document.getElementById('live-search-input')?.value || '').trim().toLowerCase();
-                      let list = [...LIVE_CHANNELS];
+                      let list = LIVE_CHANNELS;
                       if (selectedBouquetId === 'fav' || liveFavOnly) list = list.filter(c => SAVED_FAVS.live.includes(c.id));
                       else if (selectedBouquetId !== 'all') list = list.filter(c => c.bouquetId === selectedBouquetId);
                       if (q) list = list.filter(c => c.name.toLowerCase().includes(q) || c.num.includes(q));
-                      if (APP_SETTINGS.liveSort === 'az') list.sort((a, b) => a.name.localeCompare(b.name, 'tr'));
-                      else if (APP_SETTINGS.liveSort === 'za') list.sort((a, b) => b.name.localeCompare(a.name, 'tr'));
+
+                      if (APP_SETTINGS.liveSort === 'az') list = [...list].sort((a, b) => a.name.localeCompare(b.name, 'tr'));
+                      else if (APP_SETTINGS.liveSort === 'za') list = [...list].sort((a, b) => b.name.localeCompare(a.name, 'tr'));
+
                       if (list.length === 0) {
                           listEl.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">Kanal bulunamadı.</div>`;
                           return;
                       }
-                      const visibleChannels = list.slice(0, 250);
-                      listEl.innerHTML = visibleChannels.map(ch => {
+                      const visibleSlice = list.slice(0, 250);
+                      listEl.innerHTML = visibleSlice.map(ch => {
                           const isSelected = currentLiveChannel && currentLiveChannel.id === ch.id;
                           const isFav = SAVED_FAVS.live.includes(ch.id);
-                          return `<div role="button" onclick="playLiveChannelById('${escapeJsAttr(ch.id)}')" class="cursor-pointer rounded-xl p-2.5 border transition-colors flex items-center gap-2.5 min-w-0 ${isSelected ? 'bg-gradient-to-r from-electric-blue/35 to-electric-cyan/20 border-electric-cyan' : 'bg-oled-black/65 hover:bg-white/[0.06] border-white/5'}"><span class="text-[11px] font-bold text-slate-400 w-7 shrink-0">${escapeHtml(ch.num)}</span><img src="${ch.logo || 'https://placehold.co/48x48/0A0E27/00E5FF?text=TV'}" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/48x48/0A0E27/00E5FF?text=TV'" alt="" class="w-8 h-8 rounded-lg object-contain bg-white/5 p-0.5 shrink-0"><span class="text-xs font-bold text-white truncate flex-1">${escapeHtml(ch.name)}</span>${isFav ? '<i data-lucide="star" class="w-3.5 h-3.5 text-vip-gold fill-current shrink-0"></i>' : ''}</div>`;
+                          return `<div tabindex="0" onclick="playLiveChannelById('${ch.id}')" class="tv-focusable cursor-pointer rounded-xl p-2.5 border transition-all flex items-center gap-2.5 ${isSelected ? 'bg-gradient-to-r from-electric-blue/35 to-electric-cyan/20 border-electric-cyan' : 'bg-oled-black/65 hover:bg-white/[0.06] border-white/5'}"><span class="text-[11px] font-bold text-slate-400 w-8 shrink-0">${ch.num}</span><img loading="lazy" src="${ch.logo || 'https://placehold.co/48x48/0A0E27/00E5FF?text=TV'}" onerror="this.src='https://placehold.co/48x48/0A0E27/00E5FF?text=TV'" alt="" class="w-8 h-8 rounded-lg object-contain bg-white/5 p-0.5 shrink-0"><span class="text-xs font-bold text-white truncate flex-1">${ch.name}</span>${isFav ? '<span class="text-vip-gold text-xs">★</span>' : ''}</div>`;
                       }).join('');
-                      refreshIcons(listEl);
-                      markFocusableElements();
                   }
 
                   async function playLiveChannelById(streamId) {
@@ -1263,14 +1134,14 @@ jobs:
                       try {
                           const { username, password } = ACTIVE_ACCOUNT;
                           const url = `${ACTIVE_PORTAL_URL}/player_api.php?username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}&action=get_short_epg&stream_id=${streamId}&limit=3`;
-                          const data = await smartHttpGetJson(url, 4000);
+                          const data = await smartHttpGetJson(url);
                           const listings = data && Array.isArray(data.epg_listings) ? data.epg_listings : [];
                           if (listings.length > 0) {
                               const decodeB64 = (str) => { try { return decodeURIComponent(escape(atob(str))); } catch (_) { return str || ''; } };
                               nowEl.textContent = decodeB64(listings[0].title) || currentLiveChannel.name;
                               timeEl.textContent = `${(listings[0].start || '').slice(11, 16)} - ${(listings[0].end || '').slice(11, 16)}`;
                               if (listings[1]) nextEl.textContent = `Sonraki (${(listings[1].start || '').slice(11, 16)}): ${decodeB64(listings[1].title)}`;
-                              listEl.innerHTML = listings.map((ep, idx) => `<div class="p-3 rounded-xl border ${idx === 0 ? 'bg-electric-blue/20 border-electric-cyan/60 text-white' : 'bg-oled-deep/60 border-white/10 text-slate-300'} text-xs font-semibold min-w-0"><div class="text-[10px] text-electric-cyan mb-0.5">${(ep.start || '').slice(11, 16)} - ${(ep.end || '').slice(11, 16)}</div><div class="truncate">${escapeHtml(decodeB64(ep.title))}</div></div>`).join('');
+                              listEl.innerHTML = listings.map((ep, idx) => `<div class="p-3 rounded-xl border ${idx === 0 ? 'bg-electric-blue/20 border-electric-cyan/60 text-white' : 'bg-oled-deep/60 border-white/10 text-slate-300'} text-xs font-semibold"><div class="text-[10px] text-electric-cyan mb-0.5">${(ep.start || '').slice(11, 16)} - ${(ep.end || '').slice(11, 16)}</div><div class="truncate">${decodeB64(ep.title)}</div></div>`).join('');
                           }
                       } catch (_) {}
                   }
@@ -1299,111 +1170,137 @@ jobs:
                       else document.exitFullscreen();
                   }
 
-                  function selectVodCategory(type, catId) {
-                      if (type === 'movie') {
-                          selectedMovieCatId = catId;
-                          moviesDisplayLimit = VOD_PAGE_SIZE;
-                          renderMoviesView();
-                      } else {
-                          selectedSeriesCatId = catId;
-                          seriesDisplayLimit = VOD_PAGE_SIZE;
-                          renderSeriesView();
-                      }
+                  /* =========================================================================
+                     FİLMLER & DİZİLER (GENİŞ KATEGORİ SÜTUNU + POSTER ALTI ETİKET + HIZLI SAYFALAMA)
+                  ========================================================================= */
+                  function resetMoviePageAndRender() {
+                      moviesVisibleLimit = 60;
+                      renderMoviesView();
                   }
 
-                  function onVodSearchInput(type) {
-                      if (type === 'movie') {
-                          moviesDisplayLimit = VOD_PAGE_SIZE;
-                          renderMoviesView();
-                      } else {
-                          seriesDisplayLimit = VOD_PAGE_SIZE;
-                          renderSeriesView();
-                      }
-                  }
-
-                  function loadMoreVod(type) {
-                      if (type === 'movie') {
-                          moviesDisplayLimit += VOD_PAGE_SIZE;
-                          renderMoviesView();
-                      } else {
-                          seriesDisplayLimit += VOD_PAGE_SIZE;
-                          renderSeriesView();
-                      }
+                  function loadMoreMovies() {
+                      moviesVisibleLimit += 60;
+                      renderMoviesView();
                   }
 
                   function renderMoviesView() {
                       const catEl = document.getElementById('movies-category-list');
                       const latestEl = document.getElementById('movies-latest-grid');
                       const allEl = document.getElementById('movies-all-grid');
-                      const countEl = document.getElementById('movies-result-count');
-                      const moreWrap = document.getElementById('movies-load-more-wrap');
                       if (!catEl || !latestEl || !allEl) return;
 
                       document.getElementById('movies-cat-count').textContent = MOVIE_CATEGORIES.length;
                       const q = (document.getElementById('movies-search-input')?.value || '').trim().toLowerCase();
+                      const cats = APP_SETTINGS.hideVodCats ? MOVIE_CATEGORIES.slice(0, 2) : MOVIE_CATEGORIES;
 
-                      catEl.innerHTML = MOVIE_CATEGORIES.map(c => `<button onclick="selectVodCategory('movie', '${escapeJsAttr(c.id)}')" class="px-3 py-2.5 rounded-xl text-xs font-bold text-left truncate transition-all w-full ${selectedMovieCatId === c.id ? 'bg-gradient-to-r from-electric-blue/35 to-electric-cyan/25 text-white border border-electric-cyan/60' : 'bg-white/[0.04] hover:bg-white/[0.08] text-slate-300'}">${escapeHtml(c.name)}</button>`).join('');
+                      const activeCatObj = MOVIE_CATEGORIES.find(c => c.id === selectedMovieCatId);
+                      document.getElementById('movies-heading').textContent = activeCatObj && activeCatObj.id !== 'all' ? activeCatObj.name : 'Filmler';
 
-                      let list = [...MOVIE_ITEMS];
+                      catEl.innerHTML = cats.map(c => `
+                          <button onclick="selectedMovieCatId='${c.id}'; moviesVisibleLimit=60; renderMoviesView();"
+                              class="tv-focusable px-3 py-2.5 rounded-xl text-xs font-bold text-left leading-snug break-words transition-all ${
+                                  selectedMovieCatId === c.id
+                                  ? 'bg-gradient-to-r from-electric-blue/40 to-electric-cyan/25 text-white border border-electric-cyan/70'
+                                  : 'bg-white/[0.04] hover:bg-white/[0.09] text-slate-200 border border-transparent'
+                              }">
+                              ${c.name}
+                          </button>
+                      `).join('');
+
+                      let list = MOVIE_ITEMS;
                       if (selectedMovieCatId === 'fav') list = list.filter(m => SAVED_FAVS.movies.includes(m.id));
                       else if (selectedMovieCatId !== 'all') list = list.filter(m => m.catId === selectedMovieCatId);
                       if (q) list = list.filter(m => m.title.toLowerCase().includes(q));
 
-                      if (countEl) countEl.textContent = `${list.length} içerik`;
                       latestEl.innerHTML = list.slice(0, 6).map(m => renderVodPosterCard(m, true)).join('');
-                      allEl.innerHTML = list.slice(0, moviesDisplayLimit).map(m => renderVodPosterCard(m, false)).join('');
-                      if (moreWrap) moreWrap.classList.toggle('hidden', list.length <= moviesDisplayLimit);
-                      refreshIcons(document.getElementById('view-movies'));
-                      markFocusableElements();
+                      const slicedAll = list.slice(0, moviesVisibleLimit);
+                      allEl.innerHTML = slicedAll.map(m => renderVodPosterCard(m, false)).join('');
+
+                      const showingEl = document.getElementById('movies-showing-count');
+                      const moreWrap = document.getElementById('movies-load-more-wrap');
+                      if (showingEl) showingEl.textContent = `${slicedAll.length} / ${list.length} Film`;
+                      if (moreWrap) moreWrap.classList.toggle('hidden', slicedAll.length >= list.length);
+                  }
+
+                  function resetSeriesPageAndRender() {
+                      seriesVisibleLimit = 60;
+                      renderSeriesView();
+                  }
+
+                  function loadMoreSeries() {
+                      seriesVisibleLimit += 60;
+                      renderSeriesView();
                   }
 
                   function renderSeriesView() {
                       const catEl = document.getElementById('series-category-list');
                       const latestEl = document.getElementById('series-latest-grid');
                       const allEl = document.getElementById('series-all-grid');
-                      const countEl = document.getElementById('series-result-count');
-                      const moreWrap = document.getElementById('series-load-more-wrap');
                       if (!catEl || !latestEl || !allEl) return;
 
                       document.getElementById('series-cat-count').textContent = SERIES_CATEGORIES.length;
                       const q = (document.getElementById('series-search-input')?.value || '').trim().toLowerCase();
+                      const cats = APP_SETTINGS.hideSeriesCats ? SERIES_CATEGORIES.slice(0, 2) : SERIES_CATEGORIES;
 
-                      catEl.innerHTML = SERIES_CATEGORIES.map(c => `<button onclick="selectVodCategory('series', '${escapeJsAttr(c.id)}')" class="px-3 py-2.5 rounded-xl text-xs font-bold text-left truncate transition-all w-full ${selectedSeriesCatId === c.id ? 'bg-gradient-to-r from-purple-500/35 to-electric-blue/25 text-white border border-purple-400/60' : 'bg-white/[0.04] hover:bg-white/[0.08] text-slate-300'}">${escapeHtml(c.name)}</button>`).join('');
+                      const activeCatObj = SERIES_CATEGORIES.find(c => c.id === selectedSeriesCatId);
+                      document.getElementById('series-heading').textContent = activeCatObj && activeCatObj.id !== 'all' ? activeCatObj.name : 'Diziler';
 
-                      let list = [...SERIES_ITEMS];
+                      catEl.innerHTML = cats.map(c => `
+                          <button onclick="selectedSeriesCatId='${c.id}'; seriesVisibleLimit=60; renderSeriesView();"
+                              class="tv-focusable px-3 py-2.5 rounded-xl text-xs font-bold text-left leading-snug break-words transition-all ${
+                                  selectedSeriesCatId === c.id
+                                  ? 'bg-gradient-to-r from-purple-500/40 to-electric-blue/25 text-white border border-purple-400/70'
+                                  : 'bg-white/[0.04] hover:bg-white/[0.09] text-slate-200 border border-transparent'
+                              }">
+                              ${c.name}
+                          </button>
+                      `).join('');
+
+                      let list = SERIES_ITEMS;
                       if (selectedSeriesCatId === 'fav') list = list.filter(s => SAVED_FAVS.series.includes(s.id));
                       else if (selectedSeriesCatId !== 'all') list = list.filter(s => s.catId === selectedSeriesCatId);
                       if (q) list = list.filter(s => s.title.toLowerCase().includes(q));
 
-                      if (countEl) countEl.textContent = `${list.length} içerik`;
                       latestEl.innerHTML = list.slice(0, 6).map(s => renderVodPosterCard(s, true)).join('');
-                      allEl.innerHTML = list.slice(0, seriesDisplayLimit).map(s => renderVodPosterCard(s, false)).join('');
-                      if (moreWrap) moreWrap.classList.toggle('hidden', list.length <= seriesDisplayLimit);
-                      refreshIcons(document.getElementById('view-series'));
-                      markFocusableElements();
+                      const slicedAll = list.slice(0, seriesVisibleLimit);
+                      allEl.innerHTML = slicedAll.map(s => renderVodPosterCard(s, false)).join('');
+
+                      const showingEl = document.getElementById('series-showing-count');
+                      const moreWrap = document.getElementById('series-load-more-wrap');
+                      if (showingEl) showingEl.textContent = `${slicedAll.length} / ${list.length} Dizi`;
+                      if (moreWrap) moreWrap.classList.toggle('hidden', slicedAll.length >= list.length);
                   }
 
+                  /* "YENİ EKLENDİ" Etiketi Poster Görselinin Dışında (Alt Bilgi Şeridinde) — Afiş & Logo Kapanmaz */
                   function renderVodPosterCard(item, isNewBadge) {
                       const favList = item.type === 'movie' ? SAVED_FAVS.movies : SAVED_FAVS.series;
                       const isFav = favList.includes(item.id);
-                      const key = `${item.type}:${item.id}`;
+                      const encoded = encodeURIComponent(JSON.stringify(item));
                       return `
-                          <div role="button" onclick="openVodById('${escapeJsAttr(key)}')" class="group cursor-pointer rounded-2xl overflow-hidden bg-oled-card/75 border border-white/10 hover:border-electric-cyan transition-colors flex flex-col min-w-0 h-full">
-                              <div class="px-2 pt-1.5 pb-1 bg-oled-deep/90 border-b border-white/5 flex items-center justify-between gap-1 shrink-0">
-                                  ${isNewBadge
-                                      ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500 text-oled-black text-[9px] font-extrabold uppercase tracking-wide truncate">YENİ EKLENDİ</span>'
-                                      : `<span class="text-[9px] font-bold text-slate-400 truncate">${escapeHtml(item.categoryName)}</span>`
-                                  }
-                                  <button type="button" onclick="toggleVodFav(event, '${escapeJsAttr(item.type)}', '${escapeJsAttr(item.id)}')" class="w-6 h-6 rounded-md bg-white/5 hover:bg-white/15 border ${isFav ? 'border-vip-gold text-vip-gold' : 'border-white/10 text-slate-400'} flex items-center justify-center shrink-0" title="Favori">
-                                      <i data-lucide="star" class="w-3 h-3 ${isFav ? 'fill-current' : ''}"></i>
-                                  </button>
+                          <div tabindex="0" onclick="openVodItemFromEncoded('${encoded}')"
+                              class="tv-focusable group cursor-pointer rounded-2xl overflow-hidden bg-oled-card/75 border border-white/10 hover:border-electric-cyan transition-all flex flex-col">
+                              <!-- Saf, Engelsiz Film/Dizi Afişi -->
+                              <div class="relative aspect-[2/3] bg-oled-deep overflow-hidden">
+                                  <img loading="lazy" src="${item.poster || 'https://placehold.co/300x450/0A0E27/00E5FF?text=PASATV'}"
+                                       onerror="this.src='https://placehold.co/300x450/0A0E27/00E5FF?text=PASATV'" alt=""
+                                       class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                               </div>
-                              <div class="relative w-full aspect-[2/3] bg-oled-deep overflow-hidden shrink-0">
-                                  <img src="${item.poster || 'https://placehold.co/300x450/0A0E27/00E5FF?text=PASATV'}" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/300x450/0A0E27/00E5FF?text=PASATV'" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200">
-                              </div>
-                              <div class="p-2.5 bg-oled-black/90 flex-1 flex flex-col justify-between min-w-0">
-                                  <h4 class="text-xs font-bold text-white line-clamp-2 leading-snug">${escapeHtml(item.title)}</h4>
-                                  <p class="text-[10px] text-slate-400 truncate mt-1">${escapeHtml(item.categoryName)}</p>
+                              <!-- Poster Altı Bilgi & Etiket Alanı (Afişin Üstüne Gelmez) -->
+                              <div class="p-2.5 bg-oled-black/95 border-t border-white/10 space-y-1.5 flex-1 flex flex-col justify-between">
+                                  <div class="flex items-center justify-between gap-1.5">
+                                      ${isNewBadge
+                                          ? '<span class="px-2 py-0.5 rounded-md bg-emerald-500 text-oled-black text-[9px] font-extrabold uppercase tracking-wide">YENİ EKLENDİ</span>'
+                                          : `<span class="text-[10px] font-bold text-electric-cyan truncate">${item.categoryName}</span>`
+                                      }
+                                      <button type="button" onclick="toggleVodFav(event, '${item.type}', '${item.id}')"
+                                          class="w-6 h-6 rounded-lg bg-white/5 hover:bg-vip-gold/20 border ${isFav ? 'border-vip-gold text-vip-gold' : 'border-white/15 text-slate-300'} flex items-center justify-center shrink-0 text-xs">
+                                          ${isFav ? '★' : '☆'}
+                                      </button>
+                                  </div>
+                                  <div>
+                                      <h4 class="text-xs font-bold text-white truncate">${item.title}</h4>
+                                      ${isNewBadge ? `<p class="text-[10px] text-slate-400 truncate mt-0.5">${item.categoryName}</p>` : ''}
+                                  </div>
                               </div>
                           </div>
                       `;
@@ -1418,9 +1315,8 @@ jobs:
                       if (type === 'movie') renderMoviesView(); else renderSeriesView();
                   }
 
-                  function openVodById(key) {
-                      const item = VOD_ITEM_MAP.get(key);
-                      if (item) openVodItem(item);
+                  function openVodItemFromEncoded(encoded) {
+                      try { openVodItem(JSON.parse(decodeURIComponent(encoded))); } catch (_) {}
                   }
 
                   async function openVodItem(item) {
@@ -1432,9 +1328,6 @@ jobs:
                       const epGrid = document.getElementById('series-episodes-grid');
                       titleEl.textContent = item.title;
                       modal.classList.remove('hidden');
-                      refreshIcons(modal);
-                      markFocusableElements();
-                      focusElement(document.getElementById('vod-close-btn'));
                       const { username, password } = ACTIVE_ACCOUNT;
 
                       if (item.type === 'movie') {
@@ -1446,7 +1339,7 @@ jobs:
                           epGrid.innerHTML = `<div class="col-span-full text-xs text-slate-400">Bölümler sunucudan yükleniyor...</div>`;
                           try {
                               const infoUrl = `${ACTIVE_PORTAL_URL}/player_api.php?username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}&action=get_series_info&series_id=${item.id}`;
-                              const data = await smartHttpGetJson(infoUrl, 7000);
+                              const data = await smartHttpGetJson(infoUrl);
                               const allEpisodes = Object.values(data?.episodes || {}).flat();
                               if (allEpisodes.length === 0) {
                                   epGrid.innerHTML = `<div class="col-span-full text-xs text-slate-400">Bölüm bulunamadı.</div>`;
@@ -1454,9 +1347,8 @@ jobs:
                               }
                               epGrid.innerHTML = allEpisodes.map(ep => {
                                   const epUrl = `${ACTIVE_PORTAL_URL}/series/${encodeURIComponent(username)}/${encodeURIComponent(password)}/${ep.id}.${ep.container_extension || 'mp4'}`;
-                                  return `<button onclick="playSeriesEpisode('${escapeJsAttr(epUrl)}', '${escapeJsAttr(`S${ep.season || 1} • B${ep.episode_num || ''} — ${ep.title || 'Bölüm'}`)}')" class="p-2.5 rounded-xl bg-white/5 hover:bg-electric-cyan hover:text-oled-black border border-white/10 text-xs font-bold text-left truncate">S${ep.season || 1} • B${ep.episode_num || ''} — ${escapeHtml(ep.title || 'Bölüm')}</button>`;
+                                  return `<button onclick="playSeriesEpisode('${epUrl}', '${(ep.title || 'Bölüm').replace(/'/g, '')}')" class="tv-focusable p-2.5 rounded-xl bg-white/5 hover:bg-electric-cyan hover:text-oled-black border border-white/10 text-xs font-bold text-left truncate">S${ep.season || 1} • B${ep.episode_num || ''} — ${ep.title || 'Bölüm'}</button>`;
                               }).join('');
-                              markFocusableElements();
                               const first = allEpisodes[0];
                               playSeriesEpisode(`${ACTIVE_PORTAL_URL}/series/${encodeURIComponent(username)}/${encodeURIComponent(password)}/${first.id}.${first.container_extension || 'mp4'}`, first.title || item.title);
                           } catch (_) {
@@ -1488,48 +1380,128 @@ jobs:
                       if (titleEl) titleEl.textContent = `PASATV GLAS — ${title}`;
                       if (viewKey === 'refresh') {
                           showToast('Sunucu listeleri güncelleniyor...', 'info');
-                          loadAllRealServerContent();
+                          loadAllRealServerContent(false);
                           return;
                       }
                       ['view-home', 'view-live', 'view-movies', 'view-series', 'view-settings'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
-                      if (viewKey === 'home') {
-                          document.getElementById('view-home')?.classList.remove('hidden');
-                          focusFirstInActiveView('#hero-slider-track .hero-slide.active button');
-                      } else if (viewKey === 'live') {
+                      if (viewKey === 'home') document.getElementById('view-home')?.classList.remove('hidden');
+                      else if (viewKey === 'live') {
                           liveFavOnly = false;
                           document.getElementById('view-live')?.classList.remove('hidden');
                           if (!currentLiveChannel && LIVE_CHANNELS.length > 0) playLiveChannelById(LIVE_CHANNELS[0].id);
-                          focusFirstInActiveView('#live-channel-list [role="button"]');
                       } else if (viewKey === 'favorites') {
                           selectedBouquetId = 'fav';
                           liveFavOnly = true;
                           document.getElementById('view-live')?.classList.remove('hidden');
                           renderLiveBouquets();
                           renderLiveChannels();
-                          focusFirstInActiveView('#live-channel-list [role="button"]');
                       } else if (viewKey === 'movies') {
                           document.getElementById('view-movies')?.classList.remove('hidden');
                           renderMoviesView();
-                          focusFirstInActiveView('#movies-latest-grid [role="button"], #movies-all-grid [role="button"]');
                       } else if (viewKey === 'series') {
                           document.getElementById('view-series')?.classList.remove('hidden');
                           renderSeriesView();
-                          focusFirstInActiveView('#series-latest-grid [role="button"], #series-all-grid [role="button"]');
                       } else if (viewKey === 'settings') {
                           document.getElementById('view-settings')?.classList.remove('hidden');
                           renderSettingsGrid();
-                          focusFirstInActiveView('#settings-tiles-grid button');
                       }
+                      if (window.lucide) lucide.createIcons();
+                  }
+
+                  /* =========================================================================
+                     ANDROID TV KUMANDA (D-PAD) YÖN TUŞLARI & OK GEZİNTİ MOTORU
+                  ========================================================================= */
+                  function setupTvRemoteNavigation() {
+                      document.addEventListener('keydown', (e) => {
+                          const activeEl = document.activeElement;
+                          const isTextInput = activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA');
+
+                          if (e.key === 'Escape' || e.key === 'Backspace') {
+                              if (isTextInput) return;
+                              const vodModal = document.getElementById('vod-player-modal');
+                              if (vodModal && !vodModal.classList.contains('hidden')) {
+                                  e.preventDefault();
+                                  closeVodModal();
+                                  return;
+                              }
+                              const loginModal = document.getElementById('login-screen');
+                              if (loginModal && !loginModal.classList.contains('hidden') && ACTIVE_ACCOUNT) {
+                                  e.preventDefault();
+                                  closeLoginOverlay();
+                                  return;
+                              }
+                          }
+
+                          if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter'].includes(e.key)) return;
+                          if (isTextInput && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return;
+
+                          const focusables = Array.from(document.querySelectorAll('.tv-focusable')).filter(el => el.offsetParent !== null);
+                          if (focusables.length === 0) return;
+
+                          if (e.key === 'Enter') {
+                              if (activeEl && activeEl.classList.contains('tv-focusable') && activeEl.tagName !== 'INPUT') {
+                                  e.preventDefault();
+                                  activeEl.click();
+                              }
+                              return;
+                          }
+
+                          e.preventDefault();
+                          let currentIdx = focusables.indexOf(activeEl);
+                          if (currentIdx === -1) {
+                              focusables[0].focus();
+                              return;
+                          }
+
+                          const currRect = focusables[currentIdx].getBoundingClientRect();
+                          const cx = currRect.left + currRect.width / 2;
+                          const cy = currRect.top + currRect.height / 2;
+
+                          let bestCandidate = null;
+                          let bestScore = Infinity;
+
+                          for (let i = 0; i < focusables.length; i++) {
+                              if (i === currentIdx) continue;
+                              const r = focusables[i].getBoundingClientRect();
+                              const tx = r.left + r.width / 2;
+                              const ty = r.top + r.height / 2;
+                              const dx = tx - cx;
+                              const dy = ty - cy;
+
+                              let valid = false;
+                              let primaryDist = 0;
+                              let crossDist = 0;
+
+                              if (e.key === 'ArrowRight' && dx > 12) {
+                                  valid = true; primaryDist = dx; crossDist = Math.abs(dy);
+                              } else if (e.key === 'ArrowLeft' && dx < -12) {
+                                  valid = true; primaryDist = -dx; crossDist = Math.abs(dy);
+                              } else if (e.key === 'ArrowDown' && dy > 12) {
+                                  valid = true; primaryDist = dy; crossDist = Math.abs(dx);
+                              } else if (e.key === 'ArrowUp' && dy < -12) {
+                                  valid = true; primaryDist = -dy; crossDist = Math.abs(dx);
+                              }
+
+                              if (valid) {
+                                  const score = primaryDist + crossDist * 2.4;
+                                  if (score < bestScore) {
+                                      bestScore = score;
+                                      bestCandidate = focusables[i];
+                                  }
+                              }
+                          }
+
+                          if (bestCandidate) {
+                              bestCandidate.focus({ preventScroll: false });
+                              bestCandidate.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+                          }
+                      });
                   }
 
                   function openAccountManager() {
                       renderSavedAccountsList();
-                      const screen = document.getElementById('login-screen');
-                      screen.classList.remove('hidden');
-                      refreshIcons(screen);
-                      markFocusableElements();
+                      document.getElementById('login-screen').classList.remove('hidden');
                       if (ACTIVE_ACCOUNT) document.getElementById('login-close-btn').classList.remove('hidden');
-                      focusElement(document.getElementById('input-username'));
                   }
 
                   function closeLoginOverlay() { document.getElementById('login-screen').classList.add('hidden'); }
@@ -1544,10 +1516,9 @@ jobs:
                       if (count) count.textContent = SAVED_ACCOUNTS.length;
                       list.innerHTML = SAVED_ACCOUNTS.map(acc => {
                           const isActive = ACTIVE_ACCOUNT && ACTIVE_ACCOUNT.username === acc.username;
-                          return `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${isActive ? 'bg-electric-cyan/20 border-electric-cyan text-white' : 'bg-white/5 border-white/10 text-slate-200'}"><button type="button" onclick="switchAccount('${escapeJsAttr(acc.username)}')" class="flex-1 text-left text-xs font-extrabold truncate">${escapeHtml(acc.username)} ${isActive ? '• AKTİF' : ''}</button><button type="button" onclick="removeSavedAccount('${escapeJsAttr(acc.username)}')" class="text-rose-400 hover:text-rose-300 p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></div>`;
+                          return `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${isActive ? 'bg-electric-cyan/20 border-electric-cyan text-white' : 'bg-white/5 border-white/10 text-slate-200'}"><button type="button" onclick="switchAccount('${acc.username}')" class="tv-focusable flex-1 text-left text-xs font-extrabold truncate">${acc.username} ${isActive ? '• AKTİF' : ''}</button><button type="button" onclick="removeSavedAccount('${acc.username}')" class="tv-focusable text-rose-400 hover:text-rose-300 p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></div>`;
                       }).join('');
-                      refreshIcons(box);
-                      markFocusableElements();
+                      if (window.lucide) lucide.createIcons();
                   }
 
                   async function switchAccount(username) {
@@ -1566,7 +1537,7 @@ jobs:
                       ['tr', 'en', 'de'].forEach(code => {
                           const btn = document.getElementById(`lang-opt-${code}`);
                           if (!btn) return;
-                          btn.className = code === lang ? 'py-2 px-2 rounded-xl bg-electric-cyan/25 border border-electric-cyan/60 text-xs font-bold text-white flex items-center justify-center gap-1.5' : 'py-2 px-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-slate-300 flex items-center justify-center gap-1.5';
+                          btn.className = code === lang ? 'tv-focusable py-2 px-2 rounded-xl bg-electric-cyan/25 border border-electric-cyan/60 text-xs font-bold text-white flex items-center justify-center gap-1.5' : 'tv-focusable py-2 px-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-slate-300 flex items-center justify-center gap-1.5';
                       });
                       const texts = {
                           tr: { sub: 'VIP Sunucu Üye Girişi • Gerçek Yayın Bağlantısı', btn: 'Giriş Yap ve Yayınlara Bağlan' },
@@ -1581,54 +1552,111 @@ jobs:
                   function renderSettingsGrid() {
                       const grid = document.getElementById('settings-tiles-grid');
                       if (!grid) return;
+                      const langMap = { tr: 'Türkçe 🇹🇷', en: 'English 🇬🇧', de: 'Deutsch 🇩🇪' };
+                      const curLang = localStorage.getItem(STORAGE_KEYS.LANG) || 'tr';
                       const tiles = [
                           { id: 'add_account', label: 'Çalma Listesi Ekle', sub: 'Yeni Hesap', icon: 'list-plus' },
+                          { id: 'vpn', label: 'VPN', sub: APP_SETTINGS.vpnMode || 'Otomatik', icon: 'shield' },
+                          { id: 'parental', label: 'Ebeveyn Kontrolü', sub: APP_SETTINGS.parentalLocked ? 'Aktif (Kilitli)' : 'Kapalı', icon: 'lock' },
                           { id: 'switch_account', label: 'Çalma Listesini Değiştir', sub: ACTIVE_ACCOUNT ? ACTIVE_ACCOUNT.username : 'Hesap Seç', icon: 'users' },
-                          { id: 'stream_format', label: 'Canlı Yayın Formatı', sub: APP_SETTINGS.streamFormat === 'ts' ? 'MPEG-TS (.ts)' : 'HLS (.m3u8)', icon: 'tv' },
+                          { id: 'language', label: 'Dil Değiştir', sub: langMap[curLang] || 'Türkçe', icon: 'languages' },
+                          { id: 'layout', label: 'Düzeni Değiştir', sub: APP_SETTINGS.layoutMode || 'Modern Cam', icon: 'layout-grid' },
+                          { id: 'hide_live', label: 'Canlı Kategorileri Gizle', sub: APP_SETTINGS.hideLiveCats ? 'Gizli' : 'Görünür', icon: 'eye-off' },
+                          { id: 'hide_vod', label: 'Vod Kategorilerini Gizle', sub: APP_SETTINGS.hideVodCats ? 'Gizli' : 'Görünür', icon: 'eye-off' },
+                          { id: 'hide_series', label: 'Seri Kategorilerini Gizle', sub: APP_SETTINGS.hideSeriesCats ? 'Gizli' : 'Görünür', icon: 'eye-off' },
+                          { id: 'clear_live', label: 'Geçmiş Kanallarını Temizle', sub: 'Favori Sıfırla', icon: 'trash-2' },
+                          { id: 'clear_vod', label: 'Film Geçmişini Temizle', sub: 'Temizle', icon: 'trash-2' },
+                          { id: 'clear_series', label: 'Dizi Geçmişini Temizle', sub: 'Temizle', icon: 'trash-2' },
                           { id: 'live_sort', label: 'Canlı Kanal Sıralama', sub: APP_SETTINGS.liveSort === 'az' ? 'A → Z' : APP_SETTINGS.liveSort === 'za' ? 'Z → A' : 'Sunucu Sırası', icon: 'arrow-down-a-z' },
-                          { id: 'clear_favs', label: 'Favorileri Sıfırla', sub: 'Temizle', icon: 'trash-2' },
-                          { id: 'update_now', label: 'Şimdi Güncelle', sub: 'Sunucuyu Yenile', icon: 'refresh-cw' }
+                          { id: 'stream_format', label: 'Canlı Yayın Formatı', sub: APP_SETTINGS.streamFormat === 'ts' ? 'MPEG-TS (.ts)' : 'HLS (.m3u8)', icon: 'tv' },
+                          { id: 'ext_player', label: 'Harici Oynatıcılar', sub: APP_SETTINGS.externalPlayer || 'Dahili Oynatıcı', icon: 'play-circle' },
+                          { id: 'auto_refresh', label: 'Otomatik', sub: APP_SETTINGS.autoRefresh ? 'Açık' : 'Kapalı', icon: 'refresh-cw' },
+                          { id: 'format_units', label: 'Format & Units', sub: APP_SETTINGS.timeFormat || '24 Saat', icon: 'clock' },
+                          { id: 'subtitles', label: 'Altyazı Ayarları', sub: APP_SETTINGS.subtitleStyle || 'Beyaz / Gölge', icon: 'subtitles' },
+                          { id: 'device_type', label: 'Cihaz Türünü Seçin', sub: APP_SETTINGS.deviceType || 'Android TV / Box', icon: 'monitor-smartphone' },
+                          { id: 'parental_status', label: APP_SETTINGS.parentalLocked ? 'Ebeveyn Kontrolü Açık' : 'Ebeveyn Kontrolü Kapalı', sub: 'Durum', icon: 'shield-alert' },
+                          { id: 'update_now', label: 'Şimdi Güncelle', sub: 'Sunucuyu Yenile', icon: 'download-cloud' }
                       ];
-                      grid.innerHTML = tiles.map(t => `<button onclick="handleSettingAction('${t.id}')" class="flex items-center gap-3.5 px-4 py-3.5 rounded-2xl bg-gradient-to-br from-[#121836] to-[#080B1A] hover:border-electric-cyan border border-white/10 transition-all text-left min-w-0"><div class="w-9 h-9 rounded-xl bg-electric-cyan/15 border border-electric-cyan/35 text-electric-cyan flex items-center justify-center shrink-0"><i data-lucide="${t.icon}" class="w-4 h-4"></i></div><div class="min-w-0"><span class="text-xs sm:text-sm font-bold text-white block truncate">${escapeHtml(t.label)}</span><span class="text-[11px] text-electric-cyan block truncate">${escapeHtml(t.sub)}</span></div></button>`).join('');
-                      refreshIcons(grid);
-                      markFocusableElements();
+                      grid.innerHTML = tiles.map(t => `<button onclick="handleSettingAction('${t.id}')" class="tv-focusable flex items-center gap-3.5 px-4 py-3.5 rounded-2xl bg-gradient-to-br from-[#121836] to-[#080B1A] hover:border-electric-cyan border border-white/10 transition-all text-left"><div class="w-9 h-9 rounded-xl bg-electric-cyan/15 border border-electric-cyan/35 text-electric-cyan flex items-center justify-center shrink-0"><i data-lucide="${t.icon}" class="w-4 h-4"></i></div><div class="min-w-0"><span class="text-xs sm:text-sm font-bold text-white block truncate">${t.label}</span><span class="text-[11px] text-electric-cyan block truncate">${t.sub}</span></div></button>`).join('');
+                      if (window.lucide) lucide.createIcons();
+                  }
+
+                  function saveSettingsState() {
+                      localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(APP_SETTINGS));
+                      renderSettingsGrid();
                   }
 
                   function handleSettingAction(id) {
                       if (id === 'add_account' || id === 'switch_account') openAccountManager();
-                      else if (id === 'stream_format') {
-                          APP_SETTINGS.streamFormat = APP_SETTINGS.streamFormat === 'm3u8' ? 'ts' : 'm3u8';
-                          localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(APP_SETTINGS));
+                      else if (id === 'vpn') {
+                          APP_SETTINGS.vpnMode = APP_SETTINGS.vpnMode === 'Otomatik' ? 'Aktif (Korumalı)' : 'Otomatik';
+                          saveSettingsState();
+                      } else if (id === 'parental' || id === 'parental_status') {
+                          APP_SETTINGS.parentalLocked = !APP_SETTINGS.parentalLocked;
+                          saveSettingsState();
+                      } else if (id === 'language') {
+                          const order = ['tr', 'en', 'de'];
+                          const cur = localStorage.getItem(STORAGE_KEYS.LANG) || 'tr';
+                          setAppLanguage(order[(order.indexOf(cur) + 1) % order.length]);
                           renderSettingsGrid();
-                          showToast(`Canlı yayın formatı: ${APP_SETTINGS.streamFormat.toUpperCase()}`, 'info');
-                      } else if (id === 'live_sort') {
-                          const order = ['server', 'az', 'za'];
-                          APP_SETTINGS.liveSort = order[(order.indexOf(APP_SETTINGS.liveSort) + 1) % order.length];
-                          localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(APP_SETTINGS));
-                          renderSettingsGrid();
-                          renderLiveChannels();
-                      } else if (id === 'clear_favs') {
-                          SAVED_FAVS = { live: [], movies: [], series: [] };
+                      } else if (id === 'layout') {
+                          APP_SETTINGS.layoutMode = APP_SETTINGS.layoutMode === 'Modern Cam' ? 'Klasik TV' : 'Modern Cam';
+                          saveSettingsState();
+                      } else if (id === 'hide_live') {
+                          APP_SETTINGS.hideLiveCats = !APP_SETTINGS.hideLiveCats;
+                          saveSettingsState();
+                          renderLiveBouquets();
+                      } else if (id === 'hide_vod') {
+                          APP_SETTINGS.hideVodCats = !APP_SETTINGS.hideVodCats;
+                          saveSettingsState();
+                          renderMoviesView();
+                      } else if (id === 'hide_series') {
+                          APP_SETTINGS.hideSeriesCats = !APP_SETTINGS.hideSeriesCats;
+                          saveSettingsState();
+                          renderSeriesView();
+                      } else if (id === 'clear_live') {
+                          SAVED_FAVS.live = [];
                           localStorage.setItem(STORAGE_KEYS.FAVS, JSON.stringify(SAVED_FAVS));
                           renderLiveBouquets();
                           renderLiveChannels();
-                          showToast('Tüm favoriler temizlendi.', 'info');
-                      } else if (id === 'update_now') loadAllRealServerContent();
-                  }
-
-                  function escapeHtml(str) {
-                      return String(str || '')
-                          .replace(/&/g, '&amp;')
-                          .replace(/</g, '&lt;')
-                          .replace(/>/g, '&gt;')
-                          .replace(/"/g, '&quot;');
-                  }
-
-                  function escapeJsAttr(str) {
-                      return String(str || '')
-                          .replace(/\\/g, '\\\\')
-                          .replace(/'/g, "\\'")
-                          .replace(/"/g, '&quot;');
+                          showToast('Canlı TV favorileri temizlendi.', 'info');
+                      } else if (id === 'clear_vod') {
+                          SAVED_FAVS.movies = [];
+                          localStorage.setItem(STORAGE_KEYS.FAVS, JSON.stringify(SAVED_FAVS));
+                          renderMoviesView();
+                          showToast('Film favorileri temizlendi.', 'info');
+                      } else if (id === 'clear_series') {
+                          SAVED_FAVS.series = [];
+                          localStorage.setItem(STORAGE_KEYS.FAVS, JSON.stringify(SAVED_FAVS));
+                          renderSeriesView();
+                          showToast('Dizi favorileri temizlendi.', 'info');
+                      } else if (id === 'live_sort') {
+                          const order = ['server', 'az', 'za'];
+                          APP_SETTINGS.liveSort = order[(order.indexOf(APP_SETTINGS.liveSort) + 1) % order.length];
+                          saveSettingsState();
+                          renderLiveChannels();
+                      } else if (id === 'stream_format') {
+                          APP_SETTINGS.streamFormat = APP_SETTINGS.streamFormat === 'm3u8' ? 'ts' : 'm3u8';
+                          saveSettingsState();
+                          showToast(`Canlı yayın formatı: ${APP_SETTINGS.streamFormat.toUpperCase()}`, 'info');
+                      } else if (id === 'ext_player') {
+                          APP_SETTINGS.externalPlayer = APP_SETTINGS.externalPlayer === 'Dahili Oynatıcı' ? 'MX / VLC Player' : 'Dahili Oynatıcı';
+                          saveSettingsState();
+                      } else if (id === 'auto_refresh') {
+                          APP_SETTINGS.autoRefresh = !APP_SETTINGS.autoRefresh;
+                          saveSettingsState();
+                      } else if (id === 'format_units') {
+                          APP_SETTINGS.timeFormat = APP_SETTINGS.timeFormat === '24 Saat' ? '12 Saat (AM/PM)' : '24 Saat';
+                          saveSettingsState();
+                      } else if (id === 'subtitles') {
+                          APP_SETTINGS.subtitleStyle = APP_SETTINGS.subtitleStyle === 'Beyaz / Gölge' ? 'Sarı / Sinema' : 'Beyaz / Gölge';
+                          saveSettingsState();
+                      } else if (id === 'device_type') {
+                          APP_SETTINGS.deviceType = APP_SETTINGS.deviceType === 'Android TV / Box' ? 'Mobil Telefon / Tablet' : 'Android TV / Box';
+                          saveSettingsState();
+                      } else if (id === 'update_now') {
+                          loadAllRealServerContent(false);
+                      }
                   }
 
                   function showToast(message, type = 'info') {
