@@ -227,82 +227,82 @@ jobs:
                               <path d="M53 46L74 60L53 74V46Z" fill="#FFB800"/>
                           </svg>
                       </div>
-                      <span class="text-[9px] font-black tracking-widest bg-gradient-to-r from-white via-electric-cyan to-vip-gold bg-clip-text text-transparent mt-1">PASATV</span>
+                      <span class="text-[8.5px] font-black tracking-wider bg-gradient-to-r from-white via-electric-cyan to-vip-gold bg-clip-text text-transparent mt-1 truncate">PASATV</span>
                   </div>
 
-                  <nav class="flex flex-col items-center gap-1.5 w-full my-auto">
-                      <button data-rail="home" onclick="selectRail(this, 'home', 'ANA SAYFA')" class="rail-btn tv-focusable active w-full py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-white">
-                          <div class="w-7 h-7 rounded-lg bg-electric-cyan/20 border border-electric-cyan/40 flex items-center justify-center text-electric-cyan">
-                              <i data-lucide="home" class="w-4 h-4"></i>
+                  <nav class="flex flex-col items-center gap-1 w-full my-auto min-w-0">
+                      <button data-rail="home" onclick="selectRail(this, 'home', 'ANA SAYFA')" class="rail-btn tv-focusable active w-full py-1.5 px-0.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-white min-w-0">
+                          <div class="w-7 h-7 rounded-lg bg-electric-cyan/20 border border-electric-cyan/40 flex items-center justify-center text-electric-cyan shrink-0">
+                              <i data-lucide="home" class="w-3.5 h-3.5"></i>
                           </div>
-                          <span class="text-[9px] font-extrabold uppercase">ANA SAYFA</span>
+                          <span class="text-[8px] font-extrabold uppercase tracking-tight truncate w-full text-center">ANA SAYFA</span>
                       </button>
 
-                      <button data-rail="live" onclick="selectRail(this, 'live', 'CANLI TV')" class="rail-btn tv-focusable w-full py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-200">
-                          <div class="w-7 h-7 rounded-lg bg-electric-blue/20 border border-electric-blue/40 flex items-center justify-center text-electric-blue">
-                              <i data-lucide="tv" class="w-4 h-4"></i>
+                      <button data-rail="live" onclick="selectRail(this, 'live', 'CANLI TV')" class="rail-btn tv-focusable w-full py-1.5 px-0.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-200 min-w-0">
+                          <div class="w-7 h-7 rounded-lg bg-electric-blue/20 border border-electric-blue/40 flex items-center justify-center text-electric-blue shrink-0">
+                              <i data-lucide="tv" class="w-3.5 h-3.5"></i>
                           </div>
-                          <span class="text-[9px] font-bold uppercase">CANLI TV</span>
+                          <span class="text-[8px] font-bold uppercase tracking-tight truncate w-full text-center">CANLI TV</span>
                       </button>
 
-                      <button data-rail="movies" onclick="selectRail(this, 'movies', 'FİLMLER')" class="rail-btn tv-focusable w-full py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-200">
-                          <div class="w-7 h-7 rounded-lg bg-indigo-500/20 border border-indigo-400/35 flex items-center justify-center text-indigo-300">
-                              <i data-lucide="film" class="w-4 h-4"></i>
+                      <button data-rail="movies" onclick="selectRail(this, 'movies', 'FİLMLER')" class="rail-btn tv-focusable w-full py-1.5 px-0.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-200 min-w-0">
+                          <div class="w-7 h-7 rounded-lg bg-indigo-500/20 border border-indigo-400/35 flex items-center justify-center text-indigo-300 shrink-0">
+                              <i data-lucide="film" class="w-3.5 h-3.5"></i>
                           </div>
-                          <span class="text-[9px] font-bold uppercase">FİLMLER</span>
+                          <span class="text-[8px] font-bold uppercase tracking-tight truncate w-full text-center">FİLMLER</span>
                       </button>
 
-                      <button data-rail="series" onclick="selectRail(this, 'series', 'DİZİLER')" class="rail-btn tv-focusable w-full py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-200">
-                          <div class="w-7 h-7 rounded-lg bg-purple-500/20 border border-purple-400/35 flex items-center justify-center text-purple-300">
-                              <i data-lucide="clapperboard" class="w-4 h-4"></i>
+                      <button data-rail="series" onclick="selectRail(this, 'series', 'DİZİLER')" class="rail-btn tv-focusable w-full py-1.5 px-0.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-200 min-w-0">
+                          <div class="w-7 h-7 rounded-lg bg-purple-500/20 border border-purple-400/35 flex items-center justify-center text-purple-300 shrink-0">
+                              <i data-lucide="clapperboard" class="w-3.5 h-3.5"></i>
                           </div>
-                          <span class="text-[9px] font-bold uppercase">DİZİLER</span>
+                          <span class="text-[8px] font-bold uppercase tracking-tight truncate w-full text-center">DİZİLER</span>
                       </button>
 
-                      <button data-rail="favorites" onclick="selectRail(this, 'favorites', 'FAVORİLER')" class="rail-btn tv-focusable w-full py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-200">
-                          <div class="w-7 h-7 rounded-lg bg-vip-gold/20 border border-vip-gold/40 flex items-center justify-center text-vip-gold">
-                              <i data-lucide="star" class="w-4 h-4"></i>
+                      <button data-rail="favorites" onclick="selectRail(this, 'favorites', 'FAVORİLER')" class="rail-btn tv-focusable w-full py-1.5 px-0.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-200 min-w-0">
+                          <div class="w-7 h-7 rounded-lg bg-vip-gold/20 border border-vip-gold/40 flex items-center justify-center text-vip-gold shrink-0">
+                              <i data-lucide="star" class="w-3.5 h-3.5"></i>
                           </div>
-                          <span class="text-[9px] font-bold uppercase">FAVORİLER</span>
+                          <span class="text-[8px] font-bold uppercase tracking-tight truncate w-full text-center">FAVORİLER</span>
                       </button>
 
-                      <button data-rail="refresh" onclick="selectRail(this, 'refresh', 'YENİLE')" class="rail-btn tv-focusable w-full py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-200">
-                          <div class="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400">
-                              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                      <button data-rail="refresh" onclick="selectRail(this, 'refresh', 'YENİLE')" class="rail-btn tv-focusable w-full py-1.5 px-0.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-200 min-w-0">
+                          <div class="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400 shrink-0">
+                              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
                           </div>
-                          <span class="text-[9px] font-bold uppercase">YENİLE</span>
+                          <span class="text-[8px] font-bold uppercase tracking-tight truncate w-full text-center">YENİLE</span>
                       </button>
 
-                      <button data-rail="settings" onclick="selectRail(this, 'settings', 'AYARLAR')" class="rail-btn tv-focusable w-full py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-200">
-                          <div class="w-7 h-7 rounded-lg bg-slate-500/20 border border-slate-400/35 flex items-center justify-center text-slate-300">
-                              <i data-lucide="settings" class="w-4 h-4"></i>
+                      <button data-rail="settings" onclick="selectRail(this, 'settings', 'AYARLAR')" class="rail-btn tv-focusable w-full py-1.5 px-0.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-200 min-w-0">
+                          <div class="w-7 h-7 rounded-lg bg-slate-500/20 border border-slate-400/35 flex items-center justify-center text-slate-300 shrink-0">
+                              <i data-lucide="settings" class="w-3.5 h-3.5"></i>
                           </div>
-                          <span class="text-[9px] font-bold uppercase">AYARLAR</span>
+                          <span class="text-[8px] font-bold uppercase tracking-tight truncate w-full text-center">AYARLAR</span>
                       </button>
                   </nav>
 
-                  <button onclick="openAccountManager()" class="rail-btn tv-focusable w-full flex flex-col items-center gap-1 py-1.5 px-1 rounded-xl" title="Hesap Değiştir">
-                      <div class="w-8 h-8 rounded-xl bg-vip-gold/15 border border-vip-gold/40 flex items-center justify-center text-vip-gold">
-                          <i data-lucide="users" class="w-4 h-4"></i>
+                  <button onclick="openAccountManager()" class="rail-btn tv-focusable w-full flex flex-col items-center gap-1 py-1.5 px-1 rounded-xl min-w-0" title="Hesap Değiştir">
+                      <div class="w-7 h-7 rounded-xl bg-vip-gold/15 border border-vip-gold/40 flex items-center justify-center text-vip-gold shrink-0">
+                          <i data-lucide="users" class="w-3.5 h-3.5"></i>
                       </div>
-                      <span id="rail-active-username" class="text-[8.5px] font-bold text-vip-gold truncate max-w-full px-1">Giriş Yapın</span>
+                      <span id="rail-active-username" class="text-[8px] font-bold text-vip-gold truncate max-w-full px-0.5">Giriş Yapın</span>
                   </button>
               </aside>
 
               <!-- 3. SAĞ ANA ÇALIŞMA ALANI -->
-              <div class="flex-1 relative h-full overflow-hidden">
-                  <header class="absolute top-0 inset-x-0 z-20 flex items-center justify-between px-4 sm:px-6 py-2.5 bg-gradient-to-b from-black/80 via-black/35 to-transparent pointer-events-none">
+              <div class="flex-1 min-w-0 w-full h-full relative overflow-hidden">
+                  <header class="absolute top-0 inset-x-0 z-20 flex items-center justify-between px-3 sm:px-5 py-2 bg-gradient-to-b from-black/80 via-black/35 to-transparent pointer-events-none gap-2">
                       <div class="flex items-center gap-2 pointer-events-auto min-w-0">
-                          <span id="active-section-title" class="px-3 py-1 rounded-full bg-oled-deep/90 border border-electric-cyan/35 text-xs font-extrabold tracking-wide text-electric-cyan shrink-0">
+                          <span id="active-section-title" class="px-2.5 py-1 rounded-full bg-oled-deep/90 border border-electric-cyan/35 text-[11px] font-extrabold tracking-wide text-electric-cyan truncate">
                               PASATV GLAS — ANA SAYFA
                           </span>
-                          <span id="server-live-counts" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-[11px] font-bold text-emerald-400 truncate">
+                          <span id="server-live-counts" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-[10.5px] font-bold text-emerald-400 truncate">
                               ● Sunucu Hazır
                           </span>
                       </div>
 
                       <div class="flex items-center gap-2 pointer-events-auto shrink-0">
-                          <button onclick="openAccountManager()" class="tv-focusable px-3 py-1 rounded-full bg-vip-gold/20 hover:bg-vip-gold/30 border border-vip-gold/40 text-vip-gold text-xs font-extrabold flex items-center gap-1.5">
+                          <button onclick="openAccountManager()" class="tv-focusable px-2.5 py-1 rounded-full bg-vip-gold/20 hover:bg-vip-gold/30 border border-vip-gold/40 text-vip-gold text-[11px] font-extrabold flex items-center gap-1.5">
                               <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
                               <span id="header-active-username">Misafir</span>
                           </button>
@@ -311,14 +311,14 @@ jobs:
 
                   <!-- 3A. ANA SAYFA -->
                   <main id="view-home" class="relative w-full h-full overflow-hidden bg-oled-black">
-                      <div id="hero-slider-track" class="relative w-full h-full">
+                      <div id="hero-slider-track" class="relative w-full h-full overflow-hidden">
                           <div class="h-full flex flex-col items-center justify-center text-center p-6 space-y-3">
                               <div class="w-10 h-10 rounded-full border-4 border-electric-cyan/20 border-t-electric-cyan animate-spin"></div>
                               <p class="text-xs sm:text-sm font-bold text-slate-300">Sunucu yayınları yükleniyor...</p>
                           </div>
                       </div>
-                      <div class="absolute bottom-3 left-4 sm:left-8 right-4 sm:right-8 z-20 flex items-center justify-between gap-3 pointer-events-none">
-                          <div id="hero-slider-dots" class="flex items-center gap-1.5 flex-wrap pointer-events-auto"></div>
+                      <div class="absolute bottom-2.5 left-3 sm:left-6 right-3 sm:right-6 z-20 flex items-center justify-between gap-2 pointer-events-none min-w-0">
+                          <div id="hero-slider-dots" class="flex items-center gap-1 flex-wrap pointer-events-auto min-w-0"></div>
                           <div class="flex items-center gap-1.5 shrink-0 pointer-events-auto">
                               <button onclick="stepHeroSlide(-1)" class="tv-focusable w-8 h-8 rounded-xl bg-oled-deep/90 hover:bg-electric-cyan hover:text-oled-black border border-white/15 flex items-center justify-center text-white">
                                   <i data-lucide="chevron-left" class="w-4 h-4"></i>
@@ -356,18 +356,18 @@ jobs:
                           <div id="live-channel-list" class="flex-1 overflow-y-auto thin-scrollbar p-1.5 space-y-1"></div>
                       </section>
 
-                      <section class="flex-1 flex flex-col bg-oled-black overflow-y-auto thin-scrollbar">
+                      <section class="flex-1 min-w-0 flex flex-col bg-oled-black overflow-y-auto thin-scrollbar">
                           <div id="live-player-container" class="relative w-full aspect-video max-h-[58vh] bg-black border-b border-white/10 overflow-hidden shrink-0">
                               <video id="live-video-player" class="w-full h-full object-contain bg-black" playsinline autoplay controls></video>
                               <div id="live-player-spinner" class="hidden absolute inset-0 bg-black/65 flex flex-col items-center justify-center gap-2 z-20 pointer-events-none">
                                   <div class="w-9 h-9 rounded-full border-4 border-electric-cyan/25 border-t-electric-cyan animate-spin"></div>
                                   <span id="live-spinner-text" class="text-xs font-bold text-electric-cyan">Yayın bağlanıyor...</span>
                               </div>
-                              <div id="live-player-error" class="hidden absolute inset-0 bg-black/90 flex flex-col items-center justify-center gap-2.5 p-4 text-center z-30">
-                                  <p id="live-error-text" class="text-xs sm:text-sm font-bold text-rose-400 max-w-md">Canlı yayın açılamadı.</p>
+                              <div id="live-player-error" class="hidden absolute inset-0 bg-oled-black/95 flex flex-col items-center justify-center gap-2.5 p-4 text-center z-30">
+                                  <p id="live-error-text" class="text-xs sm:text-sm font-bold text-rose-400 max-w-md">Canlı yayın WebView içinde oynatılamadı.</p>
                                   <p id="live-error-url" class="text-[10px] text-slate-400 break-all max-w-lg"></p>
                                   <div class="flex items-center gap-2 flex-wrap justify-center pt-1">
-                                      <button type="button" onclick="retryCurrentLiveStream(true)" class="tv-focusable px-3.5 py-1.5 rounded-xl bg-electric-cyan text-oled-black text-xs font-extrabold">Tekrar Dene</button>
+                                      <button type="button" onclick="retryCurrentLiveStream(false)" class="tv-focusable px-3.5 py-1.5 rounded-xl bg-electric-cyan text-oled-black text-xs font-extrabold">Tekrar Dene</button>
                                       <button type="button" onclick="openCurrentLiveExternal()" class="tv-focusable px-3.5 py-1.5 rounded-xl bg-vip-gold text-oled-black text-xs font-extrabold">Harici Oynatıcı</button>
                                   </div>
                               </div>
@@ -386,7 +386,7 @@ jobs:
                                       </div>
                                   </div>
                                   <div class="flex items-center gap-1.5 pointer-events-auto shrink-0">
-                                      <button onclick="togglePlayerFullscreen(true)" class="tv-focusable px-2.5 py-1.5 rounded-xl bg-electric-cyan/25 hover:bg-electric-cyan/40 border border-electric-cyan/50 text-electric-cyan text-[10px] font-extrabold" title="Tam Ekran">
+                                      <button onclick="togglePlayerFullscreen(false)" class="tv-focusable px-2.5 py-1.5 rounded-xl bg-electric-cyan/25 hover:bg-electric-cyan/40 border border-electric-cyan/50 text-electric-cyan text-[10px] font-extrabold" title="Tam Ekran">
                                           Tam Ekran
                                       </button>
                                       <button onclick="toggleCurrentLiveFavorite()" id="osd-fav-btn" class="tv-focusable p-2 rounded-xl bg-vip-gold/20 hover:bg-vip-gold/30 border border-vip-gold/40 text-vip-gold" title="Favorilere Ekle/Çıkar">
@@ -407,10 +407,10 @@ jobs:
                                       <p id="osd-epg-next" class="text-[11px] text-slate-400 truncate">Sonraki program: —</p>
                                   </div>
                                   <div class="flex items-center gap-2 shrink-0">
-                                      <button onclick="stepLiveChannel(-1, true)" class="tv-focusable px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white flex items-center gap-1">
+                                      <button onclick="stepLiveChannel(-1, false)" class="tv-focusable px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white flex items-center gap-1">
                                           <i data-lucide="chevron-up" class="w-4 h-4"></i> Önceki
                                       </button>
-                                      <button onclick="stepLiveChannel(1, true)" class="tv-focusable px-3 py-1.5 rounded-xl bg-electric-cyan text-oled-black text-xs font-extrabold flex items-center gap-1">
+                                      <button onclick="stepLiveChannel(1, false)" class="tv-focusable px-3 py-1.5 rounded-xl bg-electric-cyan text-oled-black text-xs font-extrabold flex items-center gap-1">
                                           Sonraki <i data-lucide="chevron-down" class="w-4 h-4"></i>
                                       </button>
                                   </div>
@@ -429,7 +429,7 @@ jobs:
                           </div>
                           <div id="movies-category-list" class="flex flex-col gap-1 w-full"></div>
                       </aside>
-                      <div class="flex-1 h-full overflow-y-auto thin-scrollbar p-3 sm:p-5 space-y-5">
+                      <div class="flex-1 min-w-0 h-full overflow-y-auto thin-scrollbar p-3 sm:p-5 space-y-5">
                           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                               <div>
                                   <span class="inline-block px-2 py-0.5 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[9px] font-extrabold uppercase">Son Eklenen Filmler En Üstte</span>
@@ -468,7 +468,7 @@ jobs:
                           </div>
                           <div id="series-category-list" class="flex flex-col gap-1 w-full"></div>
                       </aside>
-                      <div class="flex-1 h-full overflow-y-auto thin-scrollbar p-3 sm:p-5 space-y-5">
+                      <div class="flex-1 min-w-0 h-full overflow-y-auto thin-scrollbar p-3 sm:p-5 space-y-5">
                           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                               <div>
                                   <span class="inline-block px-2 py-0.5 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[9px] font-extrabold uppercase">Son Eklenen Diziler En Üstte</span>
@@ -556,7 +556,7 @@ jobs:
                       MAC: 'pasatv_glas_mac_v2',
                       LANG: 'pasatv_glas_lang_v2',
                       SETTINGS: 'pasatv_glas_settings_v2',
-                      CACHE_PREFIX: 'pasatv_glas_cache_v6_'
+                      CACHE_PREFIX: 'pasatv_glas_cache_v8_'
                   };
 
                   let ACTIVE_PORTAL_URL = '';
@@ -666,7 +666,7 @@ jobs:
                       const txt = document.getElementById('live-spinner-text');
                       if (txt) txt.textContent = msg;
                       if (sp) sp.classList.remove('hidden');
-                      liveSpinnerTimer = setTimeout(() => hideLiveSpinner(), 3500);
+                      liveSpinnerTimer = setTimeout(() => hideLiveSpinner(), 3200);
                   }
 
                   function bindLiveVideoEvents() {
@@ -1056,20 +1056,20 @@ jobs:
                                       <div class="w-full h-full bg-gradient-to-br from-[#0F1738] via-[#090D22] to-oled-black"></div>
                                   `}
 
-                                  <div class="absolute inset-x-0 bottom-0 pt-16 pb-11 px-4 sm:px-8 bg-gradient-to-t from-black via-black/85 to-transparent flex flex-col justify-end space-y-2 z-10">
-                                      <div class="flex items-center gap-1.5 flex-wrap">
-                                          <span class="px-2 py-0.5 rounded-md bg-emerald-500 text-oled-black font-extrabold text-[9px] uppercase">YENİ EKLENDİ</span>
-                                          <span class="px-2 py-0.5 rounded-md bg-white/15 border border-white/20 text-slate-100 font-semibold text-[10px]">${item.kindLabel}</span>
-                                          <span class="px-2 py-0.5 rounded-md bg-electric-blue/35 border border-electric-cyan/50 text-electric-cyan font-semibold text-[10px]">${item.categoryName}</span>
-                                          ${item.rating && item.rating !== '—' ? `<span class="px-2 py-0.5 rounded-md bg-vip-gold/25 border border-vip-gold/50 text-vip-gold font-extrabold text-[10px]">★ ${item.rating}</span>` : ''}
+                                  <div class="absolute inset-x-0 bottom-0 pt-14 pb-12 px-3 sm:px-6 bg-gradient-to-t from-black via-black/85 to-transparent flex flex-col justify-end space-y-1.5 z-10 min-w-0">
+                                      <div class="flex items-center gap-1.5 flex-wrap min-w-0">
+                                          <span class="px-2 py-0.5 rounded-md bg-emerald-500 text-oled-black font-extrabold text-[9px] uppercase shrink-0">YENİ EKLENDİ</span>
+                                          <span class="px-2 py-0.5 rounded-md bg-white/15 border border-white/20 text-slate-100 font-semibold text-[10px] truncate">${item.kindLabel}</span>
+                                          <span class="px-2 py-0.5 rounded-md bg-electric-blue/35 border border-electric-cyan/50 text-electric-cyan font-semibold text-[10px] truncate max-w-[180px]">${item.categoryName}</span>
+                                          ${item.rating && item.rating !== '—' ? `<span class="px-2 py-0.5 rounded-md bg-vip-gold/25 border border-vip-gold/50 text-vip-gold font-extrabold text-[10px] shrink-0">★ ${item.rating}</span>` : ''}
                                       </div>
 
-                                      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                                          <div class="min-w-0 max-w-3xl space-y-1">
-                                              <h1 class="text-lg sm:text-2xl font-black text-white leading-tight truncate">${item.title}</h1>
+                                      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 min-w-0">
+                                          <div class="min-w-0 flex-1 space-y-0.5">
+                                              <h1 class="text-base sm:text-2xl font-black text-white leading-tight truncate">${item.title}</h1>
                                               <p class="text-[11px] sm:text-xs text-slate-200 leading-snug line-clamp-2">${descText}</p>
                                           </div>
-                                          <button onclick="playSlideItem(${idx})" class="tv-focusable px-4 py-2 rounded-xl bg-gradient-to-r from-electric-blue to-electric-cyan text-oled-black font-extrabold text-xs flex items-center gap-1.5 shadow-lg shrink-0 self-start sm:self-end">
+                                          <button onclick="playSlideItem(${idx})" class="tv-focusable px-3.5 py-2 rounded-xl bg-gradient-to-r from-electric-blue to-electric-cyan text-oled-black font-extrabold text-xs flex items-center gap-1.5 shadow-lg shrink-0 self-start sm:self-end">
                                               <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
                                               <span>Hemen Oynat</span>
                                           </button>
@@ -1078,7 +1078,7 @@ jobs:
                               </div>
                           `;
                       }).join('');
-                      dots.innerHTML = HERO_SLIDES.map((_, idx) => `<button onclick="goToHeroSlide(${idx})" class="tv-focusable h-1.5 rounded-full transition-all ${idx === currentSlideIdx ? 'w-8 bg-electric-cyan' : 'w-3 bg-white/35'}"></button>`).join('');
+                      dots.innerHTML = HERO_SLIDES.map((_, idx) => `<button onclick="goToHeroSlide(${idx})" class="tv-focusable h-1.5 rounded-full transition-all ${idx === currentSlideIdx ? 'w-7 bg-electric-cyan' : 'w-2.5 bg-white/35'}"></button>`).join('');
                       if (slideInterval) clearInterval(slideInterval);
                       slideInterval = setInterval(() => stepHeroSlide(1), 6000);
                       if (window.lucide) lucide.createIcons();
@@ -1097,7 +1097,7 @@ jobs:
                       if (!item) return;
                       if (item.type === 'live') {
                           selectRail(document.querySelector('[data-rail=live]'), 'live', 'CANLI TV');
-                          playLiveChannelById(item.id, true);
+                          playLiveChannelById(item.id, false);
                       } else {
                           openVodItem(item);
                       }
@@ -1162,7 +1162,7 @@ jobs:
                       listEl.innerHTML = visibleSlice.map(ch => {
                           const isSelected = currentLiveChannel && currentLiveChannel.id === ch.id;
                           const isFav = SAVED_FAVS.live.includes(ch.id);
-                          return `<div data-ch-id="${ch.id}" tabindex="0" onclick="playLiveChannelById('${ch.id}', true)" class="tv-focusable cursor-pointer rounded-xl p-2 border transition-all flex items-center gap-2 ${isSelected ? 'bg-gradient-to-r from-electric-blue/35 to-electric-cyan/20 border-electric-cyan' : 'bg-oled-black/65 hover:bg-white/[0.06] border-white/5'}"><span class="text-[10px] font-bold text-slate-400 w-7 shrink-0">${ch.num}</span><img loading="lazy" src="${ch.logo || 'https://placehold.co/48x48/0A0E27/00E5FF?text=TV'}" onerror="this.src='https://placehold.co/48x48/0A0E27/00E5FF?text=TV'" alt="" class="w-7 h-7 rounded-lg object-contain bg-white/5 p-0.5 shrink-0"><span class="text-xs font-bold text-white truncate flex-1">${ch.name}</span>${isFav ? '<span class="text-vip-gold text-xs">★</span>' : ''}</div>`;
+                          return `<div data-ch-id="${ch.id}" tabindex="0" onclick="playLiveChannelById('${ch.id}', false)" class="tv-focusable cursor-pointer rounded-xl p-2 border transition-all flex items-center gap-2 ${isSelected ? 'bg-gradient-to-r from-electric-blue/35 to-electric-cyan/20 border-electric-cyan' : 'bg-oled-black/65 hover:bg-white/[0.06] border-white/5'}"><span class="text-[10px] font-bold text-slate-400 w-7 shrink-0">${ch.num}</span><img loading="lazy" src="${ch.logo || 'https://placehold.co/48x48/0A0E27/00E5FF?text=TV'}" onerror="this.src='https://placehold.co/48x48/0A0E27/00E5FF?text=TV'" alt="" class="w-7 h-7 rounded-lg object-contain bg-white/5 p-0.5 shrink-0"><span class="text-xs font-bold text-white truncate flex-1">${ch.name}</span>${isFav ? '<span class="text-vip-gold text-xs">★</span>' : ''}</div>`;
                       }).join('');
                   }
 
@@ -1203,7 +1203,7 @@ jobs:
                           if (settled || token !== liveSessionToken) return;
                           settled = true;
                           if (typeof onFail === 'function') onFail();
-                          else showLiveError('Akış kaynağına bağlanılamadı veya format WebView tarafından desteklenmiyor.', url);
+                          else showLiveError('Canlı yayın akışı oynatılamadı (CORS, port veya codec engeli).', url);
                       };
 
                       const succeedOnce = () => {
@@ -1297,7 +1297,7 @@ jobs:
                       const tryAtIndex = (idx) => {
                           if (token !== liveSessionToken) return;
                           if (idx >= urls.length) {
-                              showLiveError('Yayın akışı açılamadı (CORS, port engeli veya desteklenmeyen codec).', urls[urls.length - 1] || '');
+                              showLiveError('Yayın akışı açılamadı (CORS, port veya desteklenmeyen codec).', urls[urls.length - 1] || '');
                               return;
                           }
                           if (liveFallbackTimer) clearTimeout(liveFallbackTimer);
@@ -1343,7 +1343,7 @@ jobs:
                       } catch (_) {}
                   }
 
-                  function stepLiveChannel(delta, goFullscreen = true) {
+                  function stepLiveChannel(delta, goFullscreen = false) {
                       const pool = getFilteredLiveList();
                       const list = pool.length > 0 ? pool : LIVE_CHANNELS;
                       if (list.length === 0) return;
