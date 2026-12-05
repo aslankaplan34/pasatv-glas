@@ -107,7 +107,7 @@ jobs:
                       position: absolute;
                       inset: 0;
                       opacity: 0;
-                      transition: opacity 0.45s ease;
+                      transition: opacity 0.4s ease;
                       pointer-events: none;
                   }
                   .hero-slide.active {
@@ -309,7 +309,7 @@ jobs:
                       </div>
                   </header>
 
-                  <!-- 3A. ANA SAYFA -->
+                  <!-- 3A. ANA SAYFA: EKRANA TAM SIĞAN AFİŞ & ALTTA AÇIKLAMA -->
                   <main id="view-home" class="relative w-full h-full overflow-hidden bg-oled-black">
                       <div id="hero-slider-track" class="relative w-full h-full overflow-hidden">
                           <div class="h-full flex flex-col items-center justify-center text-center p-6 space-y-3">
@@ -317,7 +317,7 @@ jobs:
                               <p class="text-xs sm:text-sm font-bold text-slate-300">Sunucu yayınları yükleniyor...</p>
                           </div>
                       </div>
-                      <div class="absolute bottom-2.5 left-3 sm:left-6 right-3 sm:right-6 z-20 flex items-center justify-between gap-2 pointer-events-none min-w-0">
+                      <div class="absolute bottom-2 left-3 sm:left-6 right-3 sm:right-6 z-20 flex items-center justify-between gap-2 pointer-events-none min-w-0">
                           <div id="hero-slider-dots" class="flex items-center gap-1 flex-wrap pointer-events-auto min-w-0"></div>
                           <div class="flex items-center gap-1.5 shrink-0 pointer-events-auto">
                               <button onclick="stepHeroSlide(-1)" class="tv-focusable w-8 h-8 rounded-xl bg-oled-deep/90 hover:bg-electric-cyan hover:text-oled-black border border-white/15 flex items-center justify-center text-white">
@@ -364,7 +364,7 @@ jobs:
                                   <span id="live-spinner-text" class="text-xs font-bold text-electric-cyan">Yayın bağlanıyor...</span>
                               </div>
                               <div id="live-player-error" class="hidden absolute inset-0 bg-oled-black/95 flex flex-col items-center justify-center gap-2.5 p-4 text-center z-30">
-                                  <p id="live-error-text" class="text-xs sm:text-sm font-bold text-rose-400 max-w-md">Canlı yayın WebView içinde oynatılamadı.</p>
+                                  <p id="live-error-text" class="text-xs sm:text-sm font-bold text-rose-400 max-w-md">Canlı yayın oynatılamadı.</p>
                                   <p id="live-error-url" class="text-[10px] text-slate-400 break-all max-w-lg"></p>
                                   <div class="flex items-center gap-2 flex-wrap justify-center pt-1">
                                       <button type="button" onclick="retryCurrentLiveStream(false)" class="tv-focusable px-3.5 py-1.5 rounded-xl bg-electric-cyan text-oled-black text-xs font-extrabold">Tekrar Dene</button>
@@ -550,13 +550,13 @@ jobs:
                   ];
 
                   const STORAGE_KEYS = {
-                      ACCOUNTS: 'pasatv_glas_accounts_v2',
-                      ACTIVE_USER: 'pasatv_glas_active_user_v2',
+                      ACCOUNTS: 'pasatv_glas_accounts_v3',
+                      ACTIVE_USER: 'pasatv_glas_active_user_v3',
                       FAVS: 'pasatv_glas_favs_v2',
                       MAC: 'pasatv_glas_mac_v2',
                       LANG: 'pasatv_glas_lang_v2',
                       SETTINGS: 'pasatv_glas_settings_v2',
-                      CACHE_PREFIX: 'pasatv_glas_cache_v8_'
+                      CACHE_PREFIX: 'pasatv_glas_cache_v9_'
                   };
 
                   let ACTIVE_PORTAL_URL = '';
@@ -719,11 +719,11 @@ jobs:
                           const payload = {
                               portalUrl: ACTIVE_PORTAL_URL,
                               LIVE_BOUQUETS,
-                              LIVE_CHANNELS: LIVE_CHANNELS.slice(0, 3500),
+                              LIVE_CHANNELS: LIVE_CHANNELS.slice(0, 12000),
                               MOVIE_CATEGORIES,
-                              MOVIE_ITEMS: MOVIE_ITEMS.slice(0, 450),
+                              MOVIE_ITEMS: MOVIE_ITEMS.slice(0, 2000),
                               SERIES_CATEGORIES,
-                              SERIES_ITEMS: SERIES_ITEMS.slice(0, 350),
+                              SERIES_ITEMS: SERIES_ITEMS.slice(0, 1500),
                               HERO_SLIDES
                           };
                           localStorage.setItem(STORAGE_KEYS.CACHE_PREFIX + ACTIVE_ACCOUNT.username, JSON.stringify(payload));
@@ -767,11 +767,11 @@ jobs:
                       if (window.lucide) lucide.createIcons();
                   }
 
-                  async function smartHttpGetJson(url, timeoutMs = 6500) {
+                  async function smartHttpGetJson(url, timeoutMs = 7000) {
                       try {
                           const capHttp = window.Capacitor?.Plugins?.CapacitorHttp;
                           if (capHttp && typeof capHttp.get === 'function') {
-                              const res = await capHttp.get({ url, connectTimeout: timeoutMs, readTimeout: timeoutMs + 2000 });
+                              const res = await capHttp.get({ url, connectTimeout: timeoutMs, readTimeout: timeoutMs + 3000 });
                               if (res && res.data) {
                                   return typeof res.data === 'string' ? JSON.parse(res.data) : res.data;
                               }
@@ -877,7 +877,7 @@ jobs:
                       document.getElementById('header-active-username').textContent = username;
                       renderSavedAccountsList();
 
-                      statusBox.textContent = 'Bağlantı başarılı! Yayınlar yükleniyor...';
+                      statusBox.textContent = 'Bağlantı başarılı! Yeni içerikler kontrol ediliyor...';
                       await loadAllRealServerContent(false);
 
                       document.getElementById('login-screen').classList.add('hidden');
@@ -890,6 +890,20 @@ jobs:
                       return String(raw).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
                   }
 
+                  function mergeOnlyNewItems(existingList, incomingMapped) {
+                      const seenIds = new Set(existingList.map(x => String(x.id)));
+                      const brandNew = [];
+                      for (let i = 0; i < incomingMapped.length; i++) {
+                          const item = incomingMapped[i];
+                          if (!seenIds.has(String(item.id))) {
+                              seenIds.add(String(item.id));
+                              brandNew.push(item);
+                          }
+                      }
+                      if (brandNew.length === 0) return { merged: existingList, newCount: 0 };
+                      return { merged: [...brandNew, ...existingList], newCount: brandNew.length };
+                  }
+
                   async function loadAllRealServerContent(silent = false) {
                       if (!ACTIVE_ACCOUNT || !ACTIVE_PORTAL_URL) return;
                       const { username, password } = ACTIVE_ACCOUNT;
@@ -898,11 +912,11 @@ jobs:
                       try {
                           const [liveCats, liveStreams, vodCats, vodStreams, seriesCats, seriesList] = await Promise.all([
                               smartHttpGetJson(`${apiBase}&action=get_live_categories`, 8000).then(r => r || []),
-                              smartHttpGetJson(`${apiBase}&action=get_live_streams`, 10000).then(r => r || []),
+                              smartHttpGetJson(`${apiBase}&action=get_live_streams`, 12000).then(r => r || []),
                               smartHttpGetJson(`${apiBase}&action=get_vod_categories`, 8000).then(r => r || []),
-                              smartHttpGetJson(`${apiBase}&action=get_vod_streams`, 12000).then(r => r || []),
+                              smartHttpGetJson(`${apiBase}&action=get_vod_streams`, 15000).then(r => r || []),
                               smartHttpGetJson(`${apiBase}&action=get_series_categories`, 8000).then(r => r || []),
-                              smartHttpGetJson(`${apiBase}&action=get_series`, 12000).then(r => r || [])
+                              smartHttpGetJson(`${apiBase}&action=get_series`, 15000).then(r => r || [])
                           ]);
 
                           const catMap = {};
@@ -914,7 +928,7 @@ jobs:
                               ...(Array.isArray(liveCats) ? liveCats.map(c => ({ id: String(c.category_id), name: c.category_name })) : [])
                           ];
 
-                          LIVE_CHANNELS = (Array.isArray(liveStreams) ? liveStreams : []).map((ch, i) => ({
+                          const mappedLive = (Array.isArray(liveStreams) ? liveStreams : []).map((ch, i) => ({
                               id: String(ch.stream_id),
                               num: String(ch.num || (i + 1)).padStart(3, '0'),
                               name: ch.name || `Kanal ${i + 1}`,
@@ -928,47 +942,49 @@ jobs:
                           const vodCatMap = {};
                           (Array.isArray(vodCats) ? vodCats : []).forEach(c => { vodCatMap[String(c.category_id)] = c.category_name; });
 
-                          MOVIE_ITEMS = (Array.isArray(vodStreams) ? vodStreams : [])
-                              .map(m => {
-                                  const desc = cleanServerDescription(m.plot || m.description || m.genre || m.cast || '');
-                                  return {
-                                      id: String(m.stream_id),
-                                      type: 'movie',
-                                      title: m.name || 'İsimsiz Film',
-                                      poster: m.stream_icon || '',
-                                      catId: String(m.category_id || ''),
-                                      categoryName: vodCatMap[String(m.category_id)] || 'Film',
-                                      rating: m.rating || '—',
-                                      year: m.releasedate || m.year || '',
-                                      genre: m.genre || '',
-                                      description: desc,
-                                      ext: m.container_extension || 'mp4',
-                                      added: Number(m.added || 0)
-                                  };
-                              })
+                          const mappedMovies = (Array.isArray(vodStreams) ? vodStreams : [])
+                              .map(m => ({
+                                  id: String(m.stream_id),
+                                  type: 'movie',
+                                  title: m.name || 'İsimsiz Film',
+                                  poster: m.stream_icon || '',
+                                  catId: String(m.category_id || ''),
+                                  categoryName: vodCatMap[String(m.category_id)] || 'Film',
+                                  rating: m.rating || '—',
+                                  year: m.releasedate || m.year || '',
+                                  genre: m.genre || '',
+                                  description: cleanServerDescription(m.plot || m.description || m.genre || m.cast || ''),
+                                  ext: m.container_extension || 'mp4',
+                                  added: Number(m.added || 0)
+                              }))
                               .sort((a, b) => b.added - a.added);
 
                           const serCatMap = {};
                           (Array.isArray(seriesCats) ? seriesCats : []).forEach(c => { serCatMap[String(c.category_id)] = c.category_name; });
 
-                          SERIES_ITEMS = (Array.isArray(seriesList) ? seriesList : [])
-                              .map(s => {
-                                  const desc = cleanServerDescription(s.plot || s.description || s.genre || s.cast || '');
-                                  return {
-                                      id: String(s.series_id),
-                                      type: 'series',
-                                      title: s.name || 'İsimsiz Dizi',
-                                      poster: s.cover || '',
-                                      catId: String(s.category_id || ''),
-                                      categoryName: serCatMap[String(s.category_id)] || 'Dizi',
-                                      rating: s.rating || '—',
-                                      year: s.releaseDate || s.year || '',
-                                      genre: s.genre || '',
-                                      description: desc,
-                                      added: Number(s.last_modified || 0)
-                                  };
-                              })
+                          const mappedSeries = (Array.isArray(seriesList) ? seriesList : [])
+                              .map(s => ({
+                                  id: String(s.series_id),
+                                  type: 'series',
+                                  title: s.name || 'İsimsiz Dizi',
+                                  poster: s.cover || '',
+                                  catId: String(s.category_id || ''),
+                                  categoryName: serCatMap[String(s.category_id)] || 'Dizi',
+                                  rating: s.rating || '—',
+                                  year: s.releaseDate || s.year || '',
+                                  genre: s.genre || '',
+                                  description: cleanServerDescription(s.plot || s.description || s.genre || s.cast || ''),
+                                  added: Number(s.last_modified || 0)
+                              }))
                               .sort((a, b) => b.added - a.added);
+
+                          const liveRes = mergeOnlyNewItems(LIVE_CHANNELS, mappedLive);
+                          const movieRes = mergeOnlyNewItems(MOVIE_ITEMS, mappedMovies);
+                          const seriesRes = mergeOnlyNewItems(SERIES_ITEMS, mappedSeries);
+
+                          LIVE_CHANNELS = liveRes.merged;
+                          MOVIE_ITEMS = movieRes.merged;
+                          SERIES_ITEMS = seriesRes.merged;
 
                           MOVIE_CATEGORIES = [
                               { id: 'all', name: 'Tümü' },
@@ -1011,6 +1027,11 @@ jobs:
                           renderMoviesView();
                           renderSeriesView();
                           renderSettingsGrid();
+
+                          const totalNew = liveRes.newCount + movieRes.newCount + seriesRes.newCount;
+                          if (!silent && totalNew > 0) {
+                              showToast(`${totalNew} yeni içerik eklendi.`, 'success');
+                          }
                       } catch (_) {
                           if (!silent) showToast('Sunucu listeleri alınırken bir sorun oluştu.', 'warning');
                       }
@@ -1034,6 +1055,9 @@ jobs:
                       }));
                   }
 
+                  /* =========================================================================
+                     ANA SAYFA: EKRANA TAM SIĞAN AFİŞ & ALTTA AÇIKLAMA
+                  ========================================================================= */
                   function renderHeroSlider() {
                       const track = document.getElementById('hero-slider-track');
                       const dots = document.getElementById('hero-slider-dots');
@@ -1174,11 +1198,17 @@ jobs:
                       if (ACTIVE_ACCOUNT && ACTIVE_PORTAL_URL) {
                           const u = encodeURIComponent(ACTIVE_ACCOUNT.username);
                           const p = encodeURIComponent(ACTIVE_ACCOUNT.password);
-                          const baseLive = `${ACTIVE_PORTAL_URL}/live/${u}/${p}/${ch.id}`;
-                          if (APP_SETTINGS.streamFormat === 'ts') {
-                              urls.push(`${baseLive}.ts`, `${baseLive}.m3u8`);
-                          } else {
-                              urls.push(`${baseLive}.m3u8`, `${baseLive}.ts`);
+                          const bases = [ACTIVE_PORTAL_URL];
+                          if (ACTIVE_PORTAL_URL.startsWith('http://')) {
+                              bases.push(ACTIVE_PORTAL_URL.replace('http://', 'https://'));
+                          }
+                          for (const b of bases) {
+                              const baseLive = `${b}/live/${u}/${p}/${ch.id}`;
+                              if (APP_SETTINGS.streamFormat === 'ts') {
+                                  urls.push(`${baseLive}.ts`, `${baseLive}.m3u8`);
+                              } else {
+                                  urls.push(`${baseLive}.m3u8`, `${baseLive}.ts`);
+                              }
                           }
                       }
                       return [...new Set(urls)];
@@ -1203,7 +1233,7 @@ jobs:
                           if (settled || token !== liveSessionToken) return;
                           settled = true;
                           if (typeof onFail === 'function') onFail();
-                          else showLiveError('Canlı yayın akışı oynatılamadı (CORS, port veya codec engeli).', url);
+                          else showLiveError('Canlı yayın akışı oynatılamadı (WebView codec/CORS/bağlantı engeli).', url);
                       };
 
                       const succeedOnce = () => {
@@ -1297,7 +1327,7 @@ jobs:
                       const tryAtIndex = (idx) => {
                           if (token !== liveSessionToken) return;
                           if (idx >= urls.length) {
-                              showLiveError('Yayın akışı açılamadı (CORS, port veya desteklenmeyen codec).', urls[urls.length - 1] || '');
+                              showLiveError('Yayın akışı açılamadı (CORS, port engeli veya desteklenmeyen codec).', urls[urls.length - 1] || '');
                               return;
                           }
                           if (liveFallbackTimer) clearTimeout(liveFallbackTimer);
@@ -1597,7 +1627,7 @@ jobs:
                       const titleEl = document.getElementById('active-section-title');
                       if (titleEl) titleEl.textContent = `PASATV GLAS — ${title}`;
                       if (viewKey === 'refresh') {
-                          showToast('Sunucu listeleri güncelleniyor...', 'info');
+                          showToast('Yeni içerikler kontrol ediliyor...', 'info');
                           loadAllRealServerContent(false);
                           return;
                       }
@@ -2153,3 +2183,6 @@ jobs:
         with:
           name: PASATV-GLAS-Android-TV-Mobil-Release-APK
           path: android/app/build/outputs/apk/release/app-release.apk
+```[cite: 5, 6]
+
+<FollowUp label="Canlı TV kanalına tıklandığında 'Harici Oynatıcı' veya hata ekranı tetiklenirse hangi cihazda test ediyorsunuz?" query="Canlı TV kanalını hangi cihazda açarken oynatılamadığını ve hata ekranında ne göründüğünü paylaşayım"/>
