@@ -309,7 +309,7 @@ jobs:
                       </div>
                   </header>
 
-                  <!-- 3A. ANA SAYFA: EKRANA TAM SIĞAN AFİŞ & ALTTA AÇIKLAMA -->
+                  <!-- 3A. ANA SAYFA -->
                   <main id="view-home" class="relative w-full h-full overflow-hidden bg-oled-black">
                       <div id="hero-slider-track" class="relative w-full h-full overflow-hidden">
                           <div class="h-full flex flex-col items-center justify-center text-center p-6 space-y-3">
@@ -364,8 +364,7 @@ jobs:
                                   <span id="live-spinner-text" class="text-xs font-bold text-electric-cyan">Yayın bağlanıyor...</span>
                               </div>
                               <div id="live-player-error" class="hidden absolute inset-0 bg-oled-black/95 flex flex-col items-center justify-center gap-2.5 p-4 text-center z-30">
-                                  <p id="live-error-text" class="text-xs sm:text-sm font-bold text-rose-400 max-w-md">Canlı yayın oynatılamadı.</p>
-                                  <p id="live-error-url" class="text-[10px] text-slate-400 break-all max-w-lg"></p>
+                                  <p id="live-error-text" class="text-xs sm:text-sm font-bold text-rose-400 max-w-md">Bu yayın bu oynatıcıda açılamadı.</p>
                                   <div class="flex items-center gap-2 flex-wrap justify-center pt-1">
                                       <button type="button" onclick="retryCurrentLiveStream(false)" class="tv-focusable px-3.5 py-1.5 rounded-xl bg-electric-cyan text-oled-black text-xs font-extrabold">Tekrar Dene</button>
                                       <button type="button" onclick="openCurrentLiveExternal()" class="tv-focusable px-3.5 py-1.5 rounded-xl bg-vip-gold text-oled-black text-xs font-extrabold">Harici Oynatıcı</button>
@@ -556,7 +555,7 @@ jobs:
                       MAC: 'pasatv_glas_mac_v2',
                       LANG: 'pasatv_glas_lang_v2',
                       SETTINGS: 'pasatv_glas_settings_v2',
-                      CACHE_PREFIX: 'pasatv_glas_cache_v9_'
+                      CACHE_PREFIX: 'pasatv_glas_cache_v10_'
                   };
 
                   let ACTIVE_PORTAL_URL = '';
@@ -649,13 +648,11 @@ jobs:
                       document.getElementById('live-player-error')?.classList.add('hidden');
                   }
 
-                  function showLiveError(msg, url) {
+                  function showLiveError(msg) {
                       hideLiveSpinner();
                       const box = document.getElementById('live-player-error');
                       const txt = document.getElementById('live-error-text');
-                      const urlEl = document.getElementById('live-error-url');
                       if (txt) txt.textContent = msg;
-                      if (urlEl) urlEl.textContent = url || '';
                       if (box) box.classList.remove('hidden');
                   }
 
@@ -1055,9 +1052,6 @@ jobs:
                       }));
                   }
 
-                  /* =========================================================================
-                     ANA SAYFA: EKRANA TAM SIĞAN AFİŞ & ALTTA AÇIKLAMA
-                  ========================================================================= */
                   function renderHeroSlider() {
                       const track = document.getElementById('hero-slider-track');
                       const dots = document.getElementById('hero-slider-dots');
@@ -1233,7 +1227,7 @@ jobs:
                           if (settled || token !== liveSessionToken) return;
                           settled = true;
                           if (typeof onFail === 'function') onFail();
-                          else showLiveError('Canlı yayın akışı oynatılamadı (WebView codec/CORS/bağlantı engeli).', url);
+                          else showLiveError('Bu kanal bu oynatıcıda açılamadı. Tekrar deneyebilir veya Harici Oynatıcı kullanabilirsiniz.');
                       };
 
                       const succeedOnce = () => {
@@ -1318,7 +1312,7 @@ jobs:
                       const video = document.getElementById('live-video-player');
 
                       if (urls.length === 0) {
-                          showLiveError('Bu kanal için yayın bağlantısı oluşturulamadı.', '');
+                          showLiveError('Bu kanal için yayın bağlantısı oluşturulamadı.');
                           return;
                       }
 
@@ -1327,7 +1321,7 @@ jobs:
                       const tryAtIndex = (idx) => {
                           if (token !== liveSessionToken) return;
                           if (idx >= urls.length) {
-                              showLiveError('Yayın akışı açılamadı (CORS, port engeli veya desteklenmeyen codec).', urls[urls.length - 1] || '');
+                              showLiveError('Bu kanal bu oynatıcıda açılamadı. Tekrar deneyebilir veya Harici Oynatıcı kullanabilirsiniz.');
                               return;
                           }
                           if (liveFallbackTimer) clearTimeout(liveFallbackTimer);
@@ -2183,6 +2177,3 @@ jobs:
         with:
           name: PASATV-GLAS-Android-TV-Mobil-Release-APK
           path: android/app/build/outputs/apk/release/app-release.apk
-```[cite: 5, 6]
-
-<FollowUp label="Canlı TV kanalına tıklandığında 'Harici Oynatıcı' veya hata ekranı tetiklenirse hangi cihazda test ediyorsunuz?" query="Canlı TV kanalını hangi cihazda açarken oynatılamadığını ve hata ekranında ne göründüğünü paylaşayım"/>
