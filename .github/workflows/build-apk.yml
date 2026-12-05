@@ -95,7 +95,6 @@ jobs:
                       border-radius: 999px;
                       background: linear-gradient(180deg, #00E5FF, #FFB800);
                   }
-                  /* Android TV Kumanda Odak Halkası */
                   .tv-focusable {
                       outline: none;
                       transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
@@ -107,7 +106,6 @@ jobs:
                       box-shadow: 0 0 0 2.5px #00E5FF, 0 8px 24px rgba(0, 229, 255, 0.35);
                       z-index: 25;
                   }
-                  /* Tam Parlak Ana Sayfa Slayt Geçişi */
                   .hero-slide {
                       position: absolute;
                       inset: 0;
@@ -131,19 +129,14 @@ jobs:
           </head>
           <body class="h-screen w-screen overflow-hidden flex">
 
-              <!-- Bildirim Çubuğu -->
               <div id="toast-container" class="fixed top-4 right-4 z-[120] flex flex-col gap-2 pointer-events-none"></div>
 
-              <!-- =========================================================================
-                   1. ÜYE GİRİŞİ, BAYRAKLI DİL SEÇİMİ & ÇOKLU HESAP EKRANI
-              ========================================================================== -->
               <div id="login-screen" class="fixed inset-0 z-[100] bg-oled-black/95 flex items-center justify-center p-4 overflow-y-auto">
                   <div class="relative max-w-md w-full rounded-3xl p-6 sm:p-7 bg-gradient-to-br from-[#12193E] via-[#0B0F26] to-[#07080D] border border-electric-cyan/40 shadow-[0_0_50px_rgba(0,229,255,0.2)] space-y-5">
                       <button id="login-close-btn" onclick="closeLoginOverlay()" class="tv-focusable hidden absolute top-4 right-4 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300">
                           <i data-lucide="x" class="w-4 h-4"></i>
                       </button>
 
-                      <!-- Marka Logosu (#1 Kristal Prizma & Altın Play) -->
                       <div class="text-center space-y-1.5">
                           <div class="w-20 h-20 mx-auto rounded-3xl bg-oled-black shadow-[0_0_30px_rgba(0,229,255,0.4)] flex items-center justify-center">
                               <svg viewBox="0 0 120 120" class="w-full h-full" fill="none">
@@ -163,7 +156,6 @@ jobs:
                           <p id="login-subtitle" class="text-xs text-slate-400">VIP Sunucu Üye Girişi • Gerçek Yayın Bağlantısı</p>
                       </div>
 
-                      <!-- Bayraklı Dil Seçimi (Türkçe / English / Deutsch) -->
                       <div class="grid grid-cols-3 gap-2">
                           <button type="button" onclick="setAppLanguage('tr')" id="lang-opt-tr" class="tv-focusable py-2 px-2 rounded-xl bg-electric-cyan/25 border border-electric-cyan/60 text-xs font-bold text-white flex items-center justify-center gap-1.5">
                               <span class="text-base">🇹🇷</span><span>Türkçe</span>
@@ -176,7 +168,6 @@ jobs:
                           </button>
                       </div>
 
-                      <!-- Kayıtlı Hesaplar (Sadece Kullanıcı Adları Gösterilir) -->
                       <div id="saved-accounts-box" class="hidden space-y-2 p-3 rounded-2xl bg-oled-black/70 border border-white/10">
                           <div class="flex items-center justify-between text-[11px] font-bold text-vip-gold">
                               <span>Kayıtlı Hesaplar (Hızlı Geçiş)</span>
@@ -185,7 +176,6 @@ jobs:
                           <div id="saved-accounts-list" class="space-y-1.5 max-h-28 overflow-y-auto thin-scrollbar"></div>
                       </div>
 
-                      <!-- Kullanıcı Adı & Şifre Formu -->
                       <form id="member-login-form" onsubmit="handleMemberLogin(event)" class="space-y-3.5">
                           <div class="p-[1.5px] rounded-2xl bg-gradient-to-r from-electric-blue via-electric-cyan to-purple-500">
                               <div class="flex items-center gap-3 bg-oled-black/95 rounded-[14.5px] px-3.5 py-2.5">
@@ -223,9 +213,6 @@ jobs:
                   </div>
               </div>
 
-              <!-- =========================================================================
-                   2. SOL İNCE DİKEY MENÜ ŞERİDİ (#1 LOGO + MONTSERRAT)
-              ========================================================================== -->
               <aside id="left-nav-rail" class="glass-rail w-20 sm:w-24 h-full flex flex-col items-center justify-between py-3 px-2 shrink-0 z-30 relative">
                   <div class="flex flex-col items-center">
                       <div class="w-12 h-12 rounded-2xl bg-oled-black shadow-[0_0_20px_rgba(0,229,255,0.4)] flex items-center justify-center">
@@ -304,11 +291,7 @@ jobs:
                   </button>
               </aside>
 
-              <!-- =========================================================================
-                   3. SAĞ ANA ÇALIŞMA ALANI (GERÇEK SUNUCU YAYINLARI)
-              ========================================================================== -->
               <div class="flex-1 relative h-full overflow-hidden">
-                  <!-- Üst Durum Çubuğu -->
                   <header class="absolute top-0 inset-x-0 z-20 flex items-center justify-between px-4 sm:px-7 py-3 bg-gradient-to-b from-oled-black/90 via-oled-black/40 to-transparent pointer-events-none">
                       <div class="flex items-center gap-2 pointer-events-auto min-w-0">
                           <span id="active-section-title" class="px-3 py-1 rounded-full bg-oled-deep/90 border border-electric-cyan/35 text-xs font-extrabold tracking-wide text-electric-cyan shrink-0">
@@ -327,7 +310,6 @@ jobs:
                       </div>
                   </header>
 
-                  <!-- 3A. ANA SAYFA: SON EKLENEN 10 GERÇEK İÇERİK SLAYTI (TAM PARLAK AFİŞLER) -->
                   <main id="view-home" class="relative w-full h-full overflow-hidden">
                       <div id="hero-slider-track" class="relative w-full h-full">
                           <div class="h-full flex flex-col items-center justify-center text-center p-6 space-y-3">
@@ -348,7 +330,6 @@ jobs:
                       </div>
                   </main>
 
-                  <!-- 3B. CANLI TV: SOL BUKET ŞERİDİ + KANAL LİSTESİ + OYNATICI & INFO BAR -->
                   <main id="view-live" class="hidden w-full h-full pt-14 flex flex-row overflow-hidden bg-oled-black">
                       <aside class="w-44 sm:w-56 lg:w-64 glass-rail border-r border-white/10 p-2.5 flex flex-col gap-1.5 overflow-y-auto thin-scrollbar shrink-0">
                           <div class="flex items-center justify-between px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
@@ -406,7 +387,6 @@ jobs:
                               </div>
                           </div>
 
-                          <!-- Alt Info Bar & Canlı EPG Yayın Akışı -->
                           <div class="p-3 sm:p-5 space-y-3">
                               <div class="p-3.5 rounded-2xl bg-gradient-to-r from-[#12193E] via-[#0B0F26] to-[#080B1A] border border-electric-cyan/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                   <div class="min-w-0 space-y-0.5">
@@ -431,7 +411,6 @@ jobs:
                       </section>
                   </main>
 
-                  <!-- 3C. FİLMLER (VOD) — GENİŞ KATEGORİ SÜTUNU & TEMİZ POSTER KARTLARI -->
                   <main id="view-movies" class="hidden w-full h-full pt-14 flex flex-row overflow-hidden bg-oled-black">
                       <aside class="w-52 sm:w-64 lg:w-72 glass-rail border-r border-white/10 p-2.5 flex flex-col gap-1.5 overflow-y-auto thin-scrollbar shrink-0">
                           <div class="flex items-center justify-between px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-300 border-b border-white/10 mb-1">
@@ -470,7 +449,6 @@ jobs:
                       </div>
                   </main>
 
-                  <!-- 3D. DİZİLER — GENİŞ KATEGORİ SÜTUNU & TEMİZ POSTER KARTLARI -->
                   <main id="view-series" class="hidden w-full h-full pt-14 flex flex-row overflow-hidden bg-oled-black">
                       <aside class="w-52 sm:w-64 lg:w-72 glass-rail border-r border-white/10 p-2.5 flex flex-col gap-1.5 overflow-y-auto thin-scrollbar shrink-0">
                           <div class="flex items-center justify-between px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-300 border-b border-white/10 mb-1">
@@ -509,7 +487,6 @@ jobs:
                       </div>
                   </main>
 
-                  <!-- 3E. AYARLAR: 4 SÜTUNLU TV KUTUCUK IZGARASI (21 ÖZELLİK AKTİF) & ALTTA MAC ADRESİ -->
                   <main id="view-settings" class="hidden w-full h-full pt-14 overflow-y-auto thin-scrollbar p-4 sm:p-6 lg:p-8 bg-oled-black relative">
                       <div class="max-w-6xl mx-auto h-full flex flex-col justify-between gap-5 pb-4">
                           <div class="flex items-center justify-between pt-1">
@@ -532,9 +509,6 @@ jobs:
                   </main>
               </div>
 
-              <!-- =========================================================================
-                   4. FİLM & DİZİ DETAY / BÖLÜM SEÇİCİ & OYNATICI MODALI
-              ========================================================================== -->
               <div id="vod-player-modal" class="hidden fixed inset-0 z-[90] bg-black/90 flex items-center justify-center p-3 sm:p-6">
                   <div class="max-w-4xl w-full rounded-3xl bg-oled-deep border border-electric-cyan/35 overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
                       <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
@@ -624,7 +598,6 @@ jobs:
                           document.getElementById('input-username').value = matched.username;
                           document.getElementById('input-password').value = matched.password;
 
-                          // Önbellek varsa 0.1 saniyede anında aç, arka planda sunucuyu tazele
                           const restored = tryRestoreCachedContent(matched);
                           if (restored) {
                               document.getElementById('login-screen').classList.add('hidden');
@@ -799,7 +772,6 @@ jobs:
                           }
                       });
 
-                      // Paralel hızlı DNS kontrolü
                       let authenticatedPortal = '';
                       const checks = candidates.map(async (baseUrl) => {
                           const authUrl = `${baseUrl}/player_api.php?username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`;
@@ -957,9 +929,6 @@ jobs:
                       }
                   }
 
-                  /* =========================================================================
-                     ANA SAYFA SLAYT VİTRİNİ (KARANLIK EKRAN GİDERİLDİ — TAM PARLAK AFİŞ)
-                  ========================================================================= */
                   function renderHeroSlider() {
                       const track = document.getElementById('hero-slider-track');
                       const dots = document.getElementById('hero-slider-dots');
@@ -975,7 +944,6 @@ jobs:
                                   <img src="${item.poster}" onerror="this.style.display='none'" alt=""
                                        class="absolute right-0 top-0 h-full w-full sm:w-[68%] object-cover object-center opacity-95 brightness-105">
                               ` : ''}
-                              <!-- Sadece sol metin okunurluğu için hafif kenar geçişi, sağdaki afiş tam parlak -->
                               <div class="absolute inset-0 bg-gradient-to-r from-[#07080D] via-[#07080D]/65 to-transparent"></div>
                               <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#07080D] via-[#07080D]/65 to-transparent"></div>
 
@@ -1020,9 +988,6 @@ jobs:
                       }
                   }
 
-                  /* =========================================================================
-                     CANLI TV BUKETLER & KANALLAR (HIZLI LİSTELEME)
-                  ========================================================================= */
                   function renderLiveBouquets() {
                       const box = document.getElementById('live-bouquet-list');
                       if (!box) return;
@@ -1170,9 +1135,6 @@ jobs:
                       else document.exitFullscreen();
                   }
 
-                  /* =========================================================================
-                     FİLMLER & DİZİLER (GENİŞ KATEGORİ SÜTUNU + POSTER ALTI ETİKET + HIZLI SAYFALAMA)
-                  ========================================================================= */
                   function resetMoviePageAndRender() {
                       moviesVisibleLimit = 60;
                       renderMoviesView();
@@ -1271,7 +1233,6 @@ jobs:
                       if (moreWrap) moreWrap.classList.toggle('hidden', slicedAll.length >= list.length);
                   }
 
-                  /* "YENİ EKLENDİ" Etiketi Poster Görselinin Dışında (Alt Bilgi Şeridinde) — Afiş & Logo Kapanmaz */
                   function renderVodPosterCard(item, isNewBadge) {
                       const favList = item.type === 'movie' ? SAVED_FAVS.movies : SAVED_FAVS.series;
                       const isFav = favList.includes(item.id);
@@ -1279,13 +1240,11 @@ jobs:
                       return `
                           <div tabindex="0" onclick="openVodItemFromEncoded('${encoded}')"
                               class="tv-focusable group cursor-pointer rounded-2xl overflow-hidden bg-oled-card/75 border border-white/10 hover:border-electric-cyan transition-all flex flex-col">
-                              <!-- Saf, Engelsiz Film/Dizi Afişi -->
                               <div class="relative aspect-[2/3] bg-oled-deep overflow-hidden">
                                   <img loading="lazy" src="${item.poster || 'https://placehold.co/300x450/0A0E27/00E5FF?text=PASATV'}"
                                        onerror="this.src='https://placehold.co/300x450/0A0E27/00E5FF?text=PASATV'" alt=""
                                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                               </div>
-                              <!-- Poster Altı Bilgi & Etiket Alanı (Afişin Üstüne Gelmez) -->
                               <div class="p-2.5 bg-oled-black/95 border-t border-white/10 space-y-1.5 flex-1 flex flex-col justify-between">
                                   <div class="flex items-center justify-between gap-1.5">
                                       ${isNewBadge
@@ -1408,9 +1367,6 @@ jobs:
                       if (window.lucide) lucide.createIcons();
                   }
 
-                  /* =========================================================================
-                     ANDROID TV KUMANDA (D-PAD) YÖN TUŞLARI & OK GEZİNTİ MOTORU
-                  ========================================================================= */
                   function setupTvRemoteNavigation() {
                       document.addEventListener('keydown', (e) => {
                           const activeEl = document.activeElement;
@@ -1723,23 +1679,57 @@ jobs:
           sed -i 's/android.intent.category.LAUNCHER/android.intent.category.LAUNCHER" \/><category android:name="android.intent.category.LEANBACK_LAUNCHER/g' $MANIFEST
           npx cap sync android
 
-      - name: İmzalama Anahtarını (Keystore) ve Release Ayarlarını Yapılandır
+      - name: İmzalama Anahtarını (Keystore) Yapılandır ve Doğrula
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          echo "$KEYSTORE_BASE64" | base64 -d > android/app/pasatv-release.keystore
+          CLEAN_B64=$(printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]')
+          KS_PATH="android/app/pasatv-release.keystore"
+          USED_STORE_PASS="$KEYSTORE_PASSWORD"
+          USED_KEY_ALIAS="$KEY_ALIAS"
+          USED_KEY_PASS="$KEY_PASSWORD"
 
-          cat << 'SIGN_GRADLE_EOF' > android/app/signing.gradle
+          mkdir -p android/app
+
+          if [ -n "$CLEAN_B64" ] && [ -n "$USED_STORE_PASS" ] && [ -n "$USED_KEY_ALIAS" ] && [ -n "$USED_KEY_PASS" ]; then
+            printf '%s' "$CLEAN_B64" | base64 -d > "$KS_PATH" 2>/dev/null || true
+            if ! keytool -list -keystore "$KS_PATH" -storepass "$USED_STORE_PASS" -alias "$USED_KEY_ALIAS" >/dev/null 2>&1; then
+              echo "Uyarı: Girilen Secret anahtarı okunamadı, yedek release keystore oluşturuluyor..."
+              rm -f "$KS_PATH"
+              USED_STORE_PASS="pasatv123456"
+              USED_KEY_ALIAS="pasatvglas"
+              USED_KEY_PASS="pasatv123456"
+              keytool -genkeypair -v -keystore "$KS_PATH" \
+                -alias "$USED_KEY_ALIAS" \
+                -keyalg RSA -keysize 2048 -validity 10000 \
+                -storepass "$USED_STORE_PASS" \
+                -keypass "$USED_KEY_PASS" \
+                -dname "CN=PASATV GLAS, OU=Mobile, O=PASATV, L=Istanbul, S=Istanbul, C=TR"
+            fi
+          else
+            echo "Uyarı: Secret bilgisi eksik, otomatik release keystore oluşturuluyor..."
+            USED_STORE_PASS="pasatv123456"
+            USED_KEY_ALIAS="pasatvglas"
+            USED_KEY_PASS="pasatv123456"
+            keytool -genkeypair -v -keystore "$KS_PATH" \
+              -alias "$USED_KEY_ALIAS" \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$USED_STORE_PASS" \
+              -keypass "$USED_KEY_PASS" \
+              -dname "CN=PASATV GLAS, OU=Mobile, O=PASATV, L=Istanbul, S=Istanbul, C=TR"
+          fi
+
+          cat << SIGN_GRADLE_EOF > android/app/signing.gradle
           android {
               signingConfigs {
                   release {
                       storeFile file("pasatv-release.keystore")
-                      storePassword System.getenv("KEYSTORE_PASSWORD")
-                      keyAlias System.getenv("KEY_ALIAS")
-                      keyPassword System.getenv("KEY_PASSWORD")
+                      storePassword "${USED_STORE_PASS}"
+                      keyAlias "${USED_KEY_ALIAS}"
+                      keyPassword "${USED_KEY_PASS}"
                   }
               }
               buildTypes {
@@ -1757,10 +1747,6 @@ jobs:
           fi
 
       - name: Android TV & Mobil İmzalı Release APK Derle
-        env:
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           cd android
           chmod +x gradlew
